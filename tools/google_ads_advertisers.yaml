@@ -1,0 +1,22 @@
+identity:
+  name: google_ads_advertisers
+  author: scrapingrabbit
+  label:
+    en_US: Google Ads Transparency Advertisers
+description:
+  human:
+    en_US: 'Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count.'
+  llm: 'Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+extra:
+  python:
+    source: tools/google_ads_advertisers.py

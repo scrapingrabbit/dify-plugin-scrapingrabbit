@@ -1,0 +1,130 @@
+identity:
+  name: google_flights
+  author: scrapingrabbit
+  label:
+    en_US: Google Flights
+description:
+  human:
+    en_US: 'Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs.'
+  llm: 'Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total.'
+parameters:
+- name: departure_id
+  type: string
+  required: true
+  label:
+    en_US: Three-letter airport code to fly from, for example JFK
+  human_description:
+    en_US: Three-letter airport code to fly from, for example JFK.
+  llm_description: Three-letter airport code to fly from, for example JFK.
+  form: llm
+- name: arrival_id
+  type: string
+  required: true
+  label:
+    en_US: Three-letter airport code to fly to, for example LAX
+  human_description:
+    en_US: Three-letter airport code to fly to, for example LAX.
+  llm_description: Three-letter airport code to fly to, for example LAX.
+  form: llm
+- name: outbound_date
+  type: string
+  required: true
+  label:
+    en_US: Departure date, YYYY-MM-DD, from today to a year ahead
+  human_description:
+    en_US: Departure date, YYYY-MM-DD, from today to a year ahead.
+  llm_description: Departure date, YYYY-MM-DD, from today to a year ahead.
+  form: llm
+- name: return_date
+  type: string
+  required: false
+  label:
+    en_US: Return date for a round trip, YYYY-MM-DD, on or after outbou
+  human_description:
+    en_US: Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way.
+  llm_description: Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way.
+  form: llm
+- name: adults
+  type: string
+  required: false
+  label:
+    en_US: Adults, 1 to 9
+  human_description:
+    en_US: Adults, 1 to 9. Defaults to 1.
+  llm_description: Adults, 1 to 9. Defaults to 1.
+  form: llm
+- name: children
+  type: string
+  required: false
+  label:
+    en_US: Children, 0 to 8
+  human_description:
+    en_US: Children, 0 to 8. Defaults to 0.
+  llm_description: Children, 0 to 8. Defaults to 0.
+  form: llm
+- name: infants_in_seat
+  type: string
+  required: false
+  label:
+    en_US: Infants with their own seat, 0 to 8
+  human_description:
+    en_US: Infants with their own seat, 0 to 8. Defaults to 0.
+  llm_description: Infants with their own seat, 0 to 8. Defaults to 0.
+  form: llm
+- name: infants_on_lap
+  type: string
+  required: false
+  label:
+    en_US: Infants on a lap, 0 to 8, at most one per adult
+  human_description:
+    en_US: Infants on a lap, 0 to 8, at most one per adult. Defaults to 0.
+  llm_description: Infants on a lap, 0 to 8, at most one per adult. Defaults to 0.
+  form: llm
+- name: travel_class
+  type: string
+  required: false
+  label:
+    en_US: economy, premium_economy, business or first
+  human_description:
+    en_US: economy, premium_economy, business or first. Defaults to economy.
+  llm_description: economy, premium_economy, business or first. Defaults to economy.
+  form: llm
+- name: stops
+  type: string
+  required: false
+  label:
+    en_US: any, nonstop, 1 (up to one stop) or 2 (up to two)
+  human_description:
+    en_US: any, nonstop, 1 (up to one stop) or 2 (up to two). Defaults to any.
+  llm_description: any, nonstop, 1 (up to one stop) or 2 (up to two). Defaults to any.
+  form: llm
+- name: currency
+  type: string
+  required: false
+  label:
+    en_US: Three-letter currency code, for example USD
+  human_description:
+    en_US: Three-letter currency code, for example USD. Defaults to USD.
+  llm_description: Three-letter currency code, for example USD. Defaults to USD.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code, for example us
+  human_description:
+    en_US: Two-letter country code, for example us. Defaults to us.
+  llm_description: Two-letter country code, for example us. Defaults to us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_flights.py

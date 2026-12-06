@@ -1,0 +1,49 @@
+identity:
+  name: google_maps_photos
+  author: scrapingrabbit
+  label:
+    en_US: Google Maps Photos
+description:
+  human:
+    en_US: Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more.
+  llm: 'Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately.'
+parameters:
+- name: data_id
+  type: string
+  required: false
+  label:
+    en_US: The place's data_id, like 0x89c259a61c75684f:0x79d31adb12334
+  human_description:
+    en_US: The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).
+  llm_description: The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).
+  form: llm
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: A Google Maps place link that contains the place's data id (
+  human_description:
+    en_US: A Google Maps place link that contains the place's data id (0x...:0x...).
+  llm_description: A Google Maps place link that contains the place's data id (0x...:0x...).
+  form: llm
+- name: next_page_token
+  type: string
+  required: false
+  label:
+    en_US: The next_page_token from the previous page's response
+  human_description:
+    en_US: The next_page_token from the previous page's response.
+  llm_description: The next_page_token from the previous page's response.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_maps_photos.py

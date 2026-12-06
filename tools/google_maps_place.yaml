@@ -1,0 +1,58 @@
+identity:
+  name: google_maps_place
+  author: scrapingrabbit
+  label:
+    en_US: Google Maps Place
+description:
+  human:
+    en_US: 'One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes.'
+  llm: 'One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of query (the place''s name; the first Maps match is used), data_id or url.'
+parameters:
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Search words, up to 200 characters
+  human_description:
+    en_US: Search words, up to 200 characters.
+  llm_description: Search words, up to 200 characters.
+  form: llm
+- name: data_id
+  type: string
+  required: false
+  label:
+    en_US: The place's data_id, like 0x89c259a61c75684f:0x79d31adb12334
+  human_description:
+    en_US: The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).
+  llm_description: The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result).
+  form: llm
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: A Google Maps place link that contains the place's data id (
+  human_description:
+    en_US: A Google Maps place link that contains the place's data id (0x...:0x...).
+  llm_description: A Google Maps place link that contains the place's data id (0x...:0x...).
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code, for example us
+  human_description:
+    en_US: Two-letter country code, for example us. Defaults to us.
+  llm_description: Two-letter country code, for example us. Defaults to us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_maps_place.py

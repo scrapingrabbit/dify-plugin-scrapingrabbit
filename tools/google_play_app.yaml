@@ -1,0 +1,40 @@
+identity:
+  name: google_play_app
+  author: scrapingrabbit
+  label:
+    en_US: Google Play App
+description:
+  human:
+    en_US: 'A Google Play app''s details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots.'
+  llm: 'A Google Play app''s details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+parameters:
+- name: app_id
+  type: string
+  required: true
+  label:
+    en_US: The app's package name, like com.whatsapp, or its Google Pla
+  human_description:
+    en_US: The app's package name, like com.whatsapp, or its Google Play link.
+  llm_description: The app's package name, like com.whatsapp, or its Google Play link.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code, for example us
+  human_description:
+    en_US: Two-letter country code, for example us. Defaults to us.
+  llm_description: Two-letter country code, for example us. Defaults to us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_play_app.py

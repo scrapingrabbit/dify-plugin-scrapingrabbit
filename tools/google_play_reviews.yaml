@@ -1,0 +1,76 @@
+identity:
+  name: google_play_reviews
+  author: scrapingrabbit
+  label:
+    en_US: Google Play Reviews
+description:
+  human:
+    en_US: 'Reviews of a Google Play app: rating, text, date, likes, app version and the developer''s reply, plus a page_token for more.'
+  llm: 'Reviews of a Google Play app: rating, text, date, likes, app version and the developer''s reply, plus a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
+parameters:
+- name: app_id
+  type: string
+  required: true
+  label:
+    en_US: The app's package name, like com.whatsapp, or its Google Pla
+  human_description:
+    en_US: The app's package name, like com.whatsapp, or its Google Play link.
+  llm_description: The app's package name, like com.whatsapp, or its Google Play link.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: newest, rating or helpfulness
+  human_description:
+    en_US: newest, rating or helpfulness. Defaults to newest.
+  llm_description: newest, rating or helpfulness. Defaults to newest.
+  form: llm
+- name: num
+  type: string
+  required: false
+  label:
+    en_US: Reviews per page, 1 to 150
+  human_description:
+    en_US: Reviews per page, 1 to 150. Defaults to 40.
+  llm_description: Reviews per page, 1 to 150. Defaults to 40.
+  form: llm
+- name: rating
+  type: string
+  required: false
+  label:
+    en_US: Only reviews with this star rating, 1 to 5
+  human_description:
+    en_US: Only reviews with this star rating, 1 to 5.
+  llm_description: Only reviews with this star rating, 1 to 5.
+  form: llm
+- name: page_token
+  type: string
+  required: false
+  label:
+    en_US: The next_page_token from the previous page's response
+  human_description:
+    en_US: The next_page_token from the previous page's response.
+  llm_description: The next_page_token from the previous page's response.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code, for example us
+  human_description:
+    en_US: Two-letter country code, for example us. Defaults to us.
+  llm_description: Two-letter country code, for example us. Defaults to us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_play_reviews.py

@@ -1,0 +1,58 @@
+identity:
+  name: google_scholar_author
+  author: scrapingrabbit
+  label:
+    en_US: Google Scholar Author
+description:
+  human:
+    en_US: 'A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts.'
+  llm: 'A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
+parameters:
+- name: author_id
+  type: string
+  required: true
+  label:
+    en_US: 'The author''s Scholar id, like JicYPdAAAAAJ (the user= value '
+  human_description:
+    en_US: The author's Scholar id, like JicYPdAAAAAJ (the user= value in a profile link).
+  llm_description: The author's Scholar id, like JicYPdAAAAAJ (the user= value in a profile link).
+  form: llm
+- name: results
+  type: string
+  required: false
+  label:
+    en_US: Articles per page, 1 to 100
+  human_description:
+    en_US: Articles per page, 1 to 100. Defaults to 20.
+  llm_description: Articles per page, 1 to 100. Defaults to 20.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Page of articles, 0 to 50
+  human_description:
+    en_US: Page of articles, 0 to 50. Defaults to 0.
+  llm_description: Page of articles, 0 to 50. Defaults to 0.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: title or pubdate
+  human_description:
+    en_US: title or pubdate. Leave out for most cited first.
+  llm_description: title or pubdate. Leave out for most cited first.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_scholar_author.py

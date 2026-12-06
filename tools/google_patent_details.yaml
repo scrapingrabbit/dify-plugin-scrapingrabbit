@@ -1,0 +1,31 @@
+identity:
+  name: google_patent_details
+  author: scrapingrabbit
+  label:
+    en_US: Google Patent Details
+description:
+  human:
+    en_US: 'One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it.'
+  llm: 'One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+parameters:
+- name: patent_id
+  type: string
+  required: true
+  label:
+    en_US: The patent number, like US10000000B2 (a patent/US10000000B2/
+  human_description:
+    en_US: The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works too).
+  llm_description: The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works too).
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Two-letter language code
+  human_description:
+    en_US: Two-letter language code. Defaults to en.
+  llm_description: Two-letter language code. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_patent_details.py

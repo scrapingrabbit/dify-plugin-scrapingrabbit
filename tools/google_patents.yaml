@@ -1,0 +1,157 @@
+identity:
+  name: google_patents
+  author: scrapingrabbit
+  label:
+    en_US: Google Patents Search
+description:
+  human:
+    en_US: 'Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count.'
+  llm: 'Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 500 characters
+  human_description:
+    en_US: Search words, up to 500 characters. Separate several terms with ;.
+  llm_description: Search words, up to 500 characters. Separate several terms with ;.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Page, 0 to 100
+  human_description:
+    en_US: Page, 0 to 100. Defaults to 0.
+  llm_description: Page, 0 to 100. Defaults to 0.
+  form: llm
+- name: num
+  type: string
+  required: false
+  label:
+    en_US: Results per page, 1 to 100
+  human_description:
+    en_US: Results per page, 1 to 100. Defaults to 10.
+  llm_description: Results per page, 1 to 100. Defaults to 10.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: new or old
+  human_description:
+    en_US: new or old. Leave out for relevance.
+  llm_description: new or old. Leave out for relevance.
+  form: llm
+- name: before
+  type: string
+  required: false
+  label:
+    en_US: 'Only before this date, like priority:20200101 (or filing: or'
+  human_description:
+    en_US: 'Only before this date, like priority:20200101 (or filing: or publication:).'
+  llm_description: 'Only before this date, like priority:20200101 (or filing: or publication:).'
+  form: llm
+- name: after
+  type: string
+  required: false
+  label:
+    en_US: 'Only after this date, like priority:20200101 (or filing: or '
+  human_description:
+    en_US: 'Only after this date, like priority:20200101 (or filing: or publication:).'
+  llm_description: 'Only after this date, like priority:20200101 (or filing: or publication:).'
+  form: llm
+- name: inventor
+  type: string
+  required: false
+  label:
+    en_US: 'Inventor name, up to 200 characters, without & or #'
+  human_description:
+    en_US: 'Inventor name, up to 200 characters, without & or #.'
+  llm_description: 'Inventor name, up to 200 characters, without & or #.'
+  form: llm
+- name: assignee
+  type: string
+  required: false
+  label:
+    en_US: 'Assignee name, up to 200 characters, without & or #'
+  human_description:
+    en_US: 'Assignee name, up to 200 characters, without & or #.'
+  llm_description: 'Assignee name, up to 200 characters, without & or #.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Patent offices as comma-separated 2-letter codes, like US,WO
+  human_description:
+    en_US: Patent offices as comma-separated 2-letter codes, like US,WO.
+  llm_description: Patent offices as comma-separated 2-letter codes, like US,WO.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Patent languages as comma-separated names, like ENGLISH,GERM
+  human_description:
+    en_US: Patent languages as comma-separated names, like ENGLISH,GERMAN.
+  llm_description: Patent languages as comma-separated names, like ENGLISH,GERMAN.
+  form: llm
+- name: status
+  type: string
+  required: false
+  label:
+    en_US: GRANT or APPLICATION
+  human_description:
+    en_US: GRANT or APPLICATION.
+  llm_description: GRANT or APPLICATION.
+  form: llm
+- name: type
+  type: string
+  required: false
+  label:
+    en_US: PATENT or DESIGN
+  human_description:
+    en_US: PATENT or DESIGN.
+  llm_description: PATENT or DESIGN.
+  form: llm
+- name: litigation
+  type: string
+  required: false
+  label:
+    en_US: YES or NO
+  human_description:
+    en_US: YES or NO.
+  llm_description: YES or NO.
+  form: llm
+- name: clustered
+  type: string
+  required: false
+  label:
+    en_US: true to group results by classification
+  human_description:
+    en_US: true to group results by classification. Defaults to false.
+  llm_description: true to group results by classification. Defaults to false.
+  form: llm
+- name: dups
+  type: string
+  required: false
+  label:
+    en_US: language to group results by family language
+  human_description:
+    en_US: language to group results by family language.
+  llm_description: language to group results by family language.
+  form: llm
+- name: scholar
+  type: string
+  required: false
+  label:
+    en_US: true to include Google Scholar results
+  human_description:
+    en_US: true to include Google Scholar results. Defaults to false.
+  llm_description: true to include Google Scholar results. Defaults to false.
+  form: llm
+extra:
+  python:
+    source: tools/google_patents.py
