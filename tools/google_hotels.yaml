@@ -1,0 +1,121 @@
+identity:
+  name: google_hotels
+  author: scrapingrabbit
+  label:
+    en_US: Google Hotels
+description:
+  human:
+    en_US: 'Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more.'
+  llm: 'Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 150 characters
+  human_description:
+    en_US: Search words, up to 150 characters.
+  llm_description: Search words, up to 150 characters.
+  form: llm
+- name: check_in_date
+  type: string
+  required: true
+  label:
+    en_US: Check-in date, YYYY-MM-DD, from today to a year ahead
+  human_description:
+    en_US: Check-in date, YYYY-MM-DD, from today to a year ahead.
+  llm_description: Check-in date, YYYY-MM-DD, from today to a year ahead.
+  form: llm
+- name: check_out_date
+  type: string
+  required: true
+  label:
+    en_US: Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_da
+  human_description:
+    en_US: Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_date.
+  llm_description: Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_date.
+  form: llm
+- name: adults
+  type: string
+  required: false
+  label:
+    en_US: Adults, 1 to 6
+  human_description:
+    en_US: Adults, 1 to 6. Defaults to 2.
+  llm_description: Adults, 1 to 6. Defaults to 2.
+  form: llm
+- name: children_ages
+  type: string
+  required: false
+  label:
+    en_US: 'Up to 6 children''s ages from 0 to 17, comma separated, like '
+  human_description:
+    en_US: Up to 6 children's ages from 0 to 17, comma separated, like 5,9.
+  llm_description: Up to 6 children's ages from 0 to 17, comma separated, like 5,9.
+  form: llm
+- name: currency
+  type: string
+  required: false
+  label:
+    en_US: Three-letter currency code, for example USD
+  human_description:
+    en_US: Three-letter currency code, for example USD. Defaults to USD.
+  llm_description: Three-letter currency code, for example USD. Defaults to USD.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: relevance, lowest_price, highest_rating or most_reviewed
+  human_description:
+    en_US: relevance, lowest_price, highest_rating or most_reviewed. Defaults to relevance.
+  llm_description: relevance, lowest_price, highest_rating or most_reviewed. Defaults to relevance.
+  form: llm
+- name: min_rating
+  type: string
+  required: false
+  label:
+    en_US: 'Lowest guest rating: 3.5, 4 or 4.5'
+  human_description:
+    en_US: 'Lowest guest rating: 3.5, 4 or 4.5.'
+  llm_description: 'Lowest guest rating: 3.5, 4 or 4.5.'
+  form: llm
+- name: hotel_class
+  type: string
+  required: false
+  label:
+    en_US: Star classes from 2 to 5, comma separated, like 4,5
+  human_description:
+    en_US: Star classes from 2 to 5, comma separated, like 4,5.
+  llm_description: Star classes from 2 to 5, comma separated, like 4,5.
+  form: llm
+- name: next_page_token
+  type: string
+  required: false
+  label:
+    en_US: The next_page_token from the previous page's response
+  human_description:
+    en_US: The next_page_token from the previous page's response.
+  llm_description: The next_page_token from the previous page's response.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code, for example us
+  human_description:
+    en_US: Two-letter country code, for example us. Defaults to us.
+  llm_description: Two-letter country code, for example us. Defaults to us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/google_hotels.py

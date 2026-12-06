@@ -1,0 +1,58 @@
+identity:
+  name: google_ads_ads
+  author: scrapingrabbit
+  label:
+    en_US: Google Ads Transparency Ads
+description:
+  human:
+    en_US: 'Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown.'
+  llm: 'Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is one call, charged separately.'
+parameters:
+- name: advertiser_id
+  type: string
+  required: false
+  label:
+    en_US: The advertiser id, like AR16735076323512287233 (from the adv
+  human_description:
+    en_US: The advertiser id, like AR16735076323512287233 (from the advertisers endpoint).
+  llm_description: The advertiser id, like AR16735076323512287233 (from the advertisers endpoint).
+  form: llm
+- name: domain
+  type: string
+  required: false
+  label:
+    en_US: A domain name, like nike.com
+  human_description:
+    en_US: A domain name, like nike.com.
+  llm_description: A domain name, like nike.com.
+  form: llm
+- name: region
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code to show ads shown there, for example
+  human_description:
+    en_US: Two-letter country code to show ads shown there, for example us.
+  llm_description: Two-letter country code to show ads shown there, for example us.
+  form: llm
+- name: format
+  type: string
+  required: false
+  label:
+    en_US: text, image or video
+  human_description:
+    en_US: text, image or video.
+  llm_description: text, image or video.
+  form: llm
+- name: page_token
+  type: string
+  required: false
+  label:
+    en_US: The next_page_token from the previous page's response
+  human_description:
+    en_US: The next_page_token from the previous page's response.
+  llm_description: The next_page_token from the previous page's response.
+  form: llm
+extra:
+  python:
+    source: tools/google_ads_ads.py
