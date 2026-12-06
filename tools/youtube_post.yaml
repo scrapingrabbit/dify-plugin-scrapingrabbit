@@ -1,0 +1,31 @@
+identity:
+  name: youtube_post
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Community Post
+description:
+  human:
+    en_US: 'One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author.'
+  llm: 'One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id.'
+parameters:
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: 'A youtube.com/post/<id> link, or a channel''s community link '
+  human_description:
+    en_US: A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>.
+  llm_description: A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>.
+  form: llm
+- name: id
+  type: string
+  required: false
+  label:
+    en_US: The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC
+  human_description:
+    en_US: The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC.
+  llm_description: The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_post.py

@@ -25,9 +25,11 @@ tools:
 - tools/account_credits.yaml
 - tools/amazon_best_sellers_viewer.yaml
 - tools/amazon_keyword_tool.yaml
+- tools/amazon_offers.yaml
 - tools/amazon_product_search.yaml
 - tools/app_store_reviews_viewer.yaml
 - tools/app_store_search.yaml
+- tools/apple_product.yaml
 - tools/domain_age_checker.yaml
 - tools/domain_authority_checker.yaml
 - tools/email_verifier.yaml
@@ -59,15 +61,31 @@ tools:
 - tools/tiktok_transcript.yaml
 - tools/tiktok_username_checker.yaml
 - tools/walmart_keyword_tool.yaml
+- tools/walmart_product.yaml
 - tools/walmart_product_search.yaml
+- tools/walmart_reviews.yaml
 - tools/website_traffic_checker.yaml
 - tools/x_video_transcript.yaml
 - tools/youtube_banner_downloader.yaml
 - tools/youtube_channel_id_finder.yaml
+- tools/youtube_channel_playlists.yaml
+- tools/youtube_channel_posts.yaml
+- tools/youtube_channel_search.yaml
+- tools/youtube_channel_videos.yaml
 - tools/youtube_channel_viewer.yaml
 - tools/youtube_comment_extractor.yaml
+- tools/youtube_comment_replies.yaml
+- tools/youtube_frames.yaml
+- tools/youtube_hashtag.yaml
+- tools/youtube_post.yaml
+- tools/youtube_search.yaml
+- tools/youtube_search_suggestions.yaml
+- tools/youtube_shorts_trending.yaml
 - tools/youtube_tag_extractor.yaml
 - tools/youtube_transcript.yaml
+- tools/youtube_transcript_languages.yaml
+- tools/youtube_video_dislikes.yaml
+- tools/youtube_video_sponsors.yaml
 extra:
   python:
     source: provider/scrapingrabbit.py

@@ -1,0 +1,76 @@
+identity:
+  name: youtube_search
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Search
+description:
+  human:
+    en_US: 'YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more.'
+  llm: 'YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately.'
+parameters:
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Search words, 2 to 200 characters
+  human_description:
+    en_US: Search words, 2 to 200 characters.
+  llm_description: Search words, 2 to 200 characters.
+  form: llm
+- name: continuation
+  type: string
+  required: false
+  label:
+    en_US: The continuation_token from the previous page's response
+  human_description:
+    en_US: The continuation_token from the previous page's response.
+  llm_description: The continuation_token from the previous page's response.
+  form: llm
+- name: type
+  type: string
+  required: false
+  label:
+    en_US: video or channel
+  human_description:
+    en_US: video or channel. Defaults to video.
+  llm_description: video or channel. Defaults to video.
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Results to return, 1 to 50
+  human_description:
+    en_US: Results to return, 1 to 50. Defaults to 20.
+  llm_description: Results to return, 1 to 50. Defaults to 20.
+  form: llm
+- name: sp
+  type: string
+  required: false
+  label:
+    en_US: 'A YouTube search filter, the sp= value of a YouTube results '
+  human_description:
+    en_US: A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest first).
+  llm_description: A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest first).
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code, for example us
+  human_description:
+    en_US: Two-letter country code, for example us. Defaults to us.
+  llm_description: Two-letter country code, for example us. Defaults to us.
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: Language code like en or en-US
+  human_description:
+    en_US: Language code like en or en-US. Defaults to en.
+  llm_description: Language code like en or en-US. Defaults to en.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_search.py

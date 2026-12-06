@@ -1,0 +1,49 @@
+identity:
+  name: youtube_channel_videos
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Channel Videos
+description:
+  human:
+    en_US: 'Every upload on a channel''s Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more.'
+  llm: 'Every upload on a channel''s Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.'
+parameters:
+- name: channel_id
+  type: string
+  required: false
+  label:
+    en_US: The channel's @handle or UC
+  human_description:
+    en_US: The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.
+  llm_description: The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.
+  form: llm
+- name: continuation
+  type: string
+  required: false
+  label:
+    en_US: The continuation_token from the previous page's response
+  human_description:
+    en_US: The continuation_token from the previous page's response.
+  llm_description: The continuation_token from the previous page's response.
+  form: llm
+- name: tab
+  type: string
+  required: false
+  label:
+    en_US: videos, shorts or streams (Live)
+  human_description:
+    en_US: videos, shorts or streams (Live). Defaults to videos.
+  llm_description: videos, shorts or streams (Live). Defaults to videos.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: latest, popular or oldest
+  human_description:
+    en_US: latest, popular or oldest. Defaults to latest.
+  llm_description: latest, popular or oldest. Defaults to latest.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_channel_videos.py

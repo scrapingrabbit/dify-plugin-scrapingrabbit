@@ -1,0 +1,31 @@
+identity:
+  name: youtube_shorts_trending
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Trending Shorts
+description:
+  human:
+    en_US: 'The Shorts YouTube''s logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more.'
+  llm: 'The Shorts YouTube''s logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
+parameters:
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Shorts to return, 1 to 24
+  human_description:
+    en_US: Shorts to return, 1 to 24. Defaults to 24.
+  llm_description: Shorts to return, 1 to 24. Defaults to 24.
+  form: llm
+- name: continuation
+  type: string
+  required: false
+  label:
+    en_US: The continuation from the previous page's response
+  human_description:
+    en_US: The continuation from the previous page's response.
+  llm_description: The continuation from the previous page's response.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_shorts_trending.py

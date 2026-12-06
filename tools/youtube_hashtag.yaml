@@ -1,0 +1,40 @@
+identity:
+  name: youtube_hashtag
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Hashtag
+description:
+  human:
+    en_US: Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more.
+  llm: 'Videos or Shorts under a YouTube hashtag, with the hashtag''s video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.'
+parameters:
+- name: tag
+  type: string
+  required: false
+  label:
+    en_US: A hashtag of 1 to 100 letters, digits or underscores, with o
+  human_description:
+    en_US: 'A hashtag of 1 to 100 letters, digits or underscores, with or without #.'
+  llm_description: 'A hashtag of 1 to 100 letters, digits or underscores, with or without #.'
+  form: llm
+- name: continuation
+  type: string
+  required: false
+  label:
+    en_US: The continuation from the previous page's response
+  human_description:
+    en_US: The continuation from the previous page's response.
+  llm_description: The continuation from the previous page's response.
+  form: llm
+- name: type
+  type: string
+  required: false
+  label:
+    en_US: videos or shorts
+  human_description:
+    en_US: videos or shorts. Defaults to videos.
+  llm_description: videos or shorts. Defaults to videos.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_hashtag.py

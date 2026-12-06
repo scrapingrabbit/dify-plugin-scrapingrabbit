@@ -1,0 +1,22 @@
+identity:
+  name: walmart_product
+  author: scrapingrabbit
+  label:
+    en_US: Walmart Product
+description:
+  human:
+    en_US: 'A Walmart product''s details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews.'
+  llm: 'A Walmart product''s details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: 'A walmart.com product link (/ip/...) or the numeric product '
+  human_description:
+    en_US: A walmart.com product link (/ip/...) or the numeric product id.
+  llm_description: A walmart.com product link (/ip/...) or the numeric product id.
+  form: llm
+extra:
+  python:
+    source: tools/walmart_product.py
