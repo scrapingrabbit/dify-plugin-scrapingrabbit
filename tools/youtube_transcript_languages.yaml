@@ -1,0 +1,22 @@
+identity:
+  name: youtube_transcript_languages
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Transcript Languages
+description:
+  human:
+    en_US: The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint.
+  llm: 'The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A YouTube video link (watch, youtu.be, Shorts or embed) or i
+  human_description:
+    en_US: A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.
+  llm_description: A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_transcript_languages.py

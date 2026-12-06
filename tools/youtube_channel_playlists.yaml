@@ -1,0 +1,31 @@
+identity:
+  name: youtube_channel_playlists
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Channel Playlists
+description:
+  human:
+    en_US: 'A channel''s playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more.'
+  llm: 'A channel''s playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.'
+parameters:
+- name: channel_id
+  type: string
+  required: false
+  label:
+    en_US: The channel's @handle or UC
+  human_description:
+    en_US: The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.
+  llm_description: The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link.
+  form: llm
+- name: continuation
+  type: string
+  required: false
+  label:
+    en_US: The continuation_token from the previous page's response
+  human_description:
+    en_US: The continuation_token from the previous page's response.
+  llm_description: The continuation_token from the previous page's response.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_channel_playlists.py

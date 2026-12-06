@@ -1,0 +1,49 @@
+identity:
+  name: amazon_offers
+  author: scrapingrabbit
+  label:
+    en_US: Amazon Offers
+description:
+  human:
+    en_US: 'Every seller''s offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count.'
+  llm: 'Every seller''s offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send asin or url. amazon.com only for now. Each page is one call, charged separately.'
+parameters:
+- name: asin
+  type: string
+  required: false
+  label:
+    en_US: The product's 10-character ASIN, like 0735211299
+  human_description:
+    en_US: The product's 10-character ASIN, like 0735211299.
+  llm_description: The product's 10-character ASIN, like 0735211299.
+  form: llm
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: An amazon.com product link with /dp/<ASIN> or /gp/product/<A
+  human_description:
+    en_US: An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it.
+  llm_description: An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it.
+  form: llm
+- name: domain
+  type: string
+  required: false
+  label:
+    en_US: 'The Amazon site: com (amazon.com, the only one offers work o'
+  human_description:
+    en_US: 'The Amazon site: com (amazon.com, the only one offers work on today). Defaults to com.'
+  llm_description: 'The Amazon site: com (amazon.com, the only one offers work on today). Defaults to com.'
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Page of offers, 1 to 10
+  human_description:
+    en_US: Page of offers, 1 to 10. Defaults to 1.
+  llm_description: Page of offers, 1 to 10. Defaults to 1.
+  form: llm
+extra:
+  python:
+    source: tools/amazon_offers.py

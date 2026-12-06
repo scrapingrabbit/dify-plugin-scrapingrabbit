@@ -1,0 +1,31 @@
+identity:
+  name: apple_product
+  author: scrapingrabbit
+  label:
+    en_US: App Store App
+description:
+  human:
+    en_US: 'One App Store app''s full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots.'
+  llm: 'One App Store app''s full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+parameters:
+- name: product_id
+  type: string
+  required: true
+  label:
+    en_US: An App Store link, or the number after 'id' in it
+  human_description:
+    en_US: An App Store link, or the number after 'id' in it.
+  llm_description: An App Store link, or the number after 'id' in it.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code, for example us
+  human_description:
+    en_US: Two-letter country code, for example us. Defaults to us.
+  llm_description: Two-letter country code, for example us. Defaults to us.
+  form: llm
+extra:
+  python:
+    source: tools/apple_product.py

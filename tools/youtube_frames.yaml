@@ -1,0 +1,22 @@
+identity:
+  name: youtube_frames
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Video Frames
+description:
+  human:
+    en_US: Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen.
+  llm: 'Links to a video''s sampled frames (YouTube''s storyboard sheets) with each frame''s position and time, to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A YouTube video link (watch, youtu.be, Shorts or embed) or i
+  human_description:
+    en_US: A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.
+  llm_description: A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_frames.py
