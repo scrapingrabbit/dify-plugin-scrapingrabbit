@@ -147,3 +147,19 @@ def test_provider_validates_keys_for_free():
     assert REQUESTS[-1]["path"] == "/v1/account/credits"
     with pytest.raises(ToolProviderCredentialValidationError, match="INVALID_API_KEY"):
         provider_cls().validate_credentials({"api_key": "sr_live_bad"})
+
+
+# Dify Marketplace curation policy: 1-3 tags from its controlled vocabulary, utilities/productivity only as a last resort.
+MARKETPLACE_TAGS = {
+    "agent", "business", "design", "education", "entertainment", "finance", "image", "news", "other", "productivity",
+    "rag", "search", "social", "travel", "utilities", "videos", "weather", "llm", "model_provider", "audio", "document",
+    "devtools", "database", "security", "translation",
+}
+
+
+def test_tags_follow_the_marketplace_policy():
+    manifest_tags = yaml.safe_load((ROOT / "manifest.yaml").read_text())["tags"]
+    provider_tags = yaml.safe_load((ROOT / "provider" / "scrapingrabbit.yaml").read_text())["identity"]["tags"]
+    for tags in (manifest_tags, provider_tags):
+        assert 1 <= len(tags) <= 3 and set(tags) <= MARKETPLACE_TAGS and not {"utilities", "productivity"} & set(tags)
+    assert manifest_tags == provider_tags

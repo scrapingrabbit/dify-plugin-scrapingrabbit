@@ -27,6 +27,12 @@ Most calls cost 1 credit, charged only when the call returns data. When the API 
 
 See [PRIVACY.md](PRIVACY.md). The plugin sends tool inputs and your key to api.scrapingrabbit.com only.
 
+## Support
+
+- Source: https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit
+- Issues: https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit/issues
+- Email: hello@scrapingrabbit.com
+
 ## Develop
 
 The 31 tool files are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:

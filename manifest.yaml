@@ -1,4 +1,4 @@
-version: 0.0.1
+version: 0.0.2
 type: plugin
 author: scrapingrabbit
 name: scrapingrabbit
@@ -7,6 +7,10 @@ label:
 description:
   en_US: Public web data for agents and workflows. YouTube, TikTok and X transcripts, social profiles, Amazon, Walmart and App Store data, Google News, Maps and Trends, and SEO checks, as JSON.
 icon: icon.png
+tags:
+  - search
+  - social
+  - videos
 resource:
   memory: 268435456
   permission: {}
@@ -14,7 +18,7 @@ plugins:
   tools:
     - provider/scrapingrabbit.yaml
 meta:
-  version: 0.0.1
+  version: 0.0.2
   arch:
     - amd64
     - arm64
