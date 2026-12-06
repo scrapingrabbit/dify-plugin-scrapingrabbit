@@ -1,0 +1,22 @@
+identity:
+  name: domain_authority_checker
+  author: scrapingrabbit
+  label:
+    en_US: Domain Authority
+description:
+  human:
+    en_US: See a website's Moz Domain Authority, Page Authority and spam score.
+  llm: 'See a website''s Moz Domain Authority, Page Authority and spam score. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Domain Authority is a Moz score. It is a rough guide to link strength, not a Google ranking factor. Scores move as Moz updates its index, so compare sites on the same day. A new site with few links usually scores low even if its content is good.'
+parameters:
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: Domain name
+  human_description:
+    en_US: Domain name. Enter a domain such as example.com. Links are cleaned up for you.
+  llm_description: Domain name. Enter a domain such as example.com. Links are cleaned up for you.
+  form: llm
+extra:
+  python:
+    source: tools/domain_authority_checker.py

@@ -1,0 +1,22 @@
+identity:
+  name: snapchat_profile_viewer
+  author: scrapingrabbit
+  label:
+    en_US: Snapchat Profile
+description:
+  human:
+    en_US: See a public Snapchat profile without an account.
+  llm: 'See a public Snapchat profile without an account. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: Snapchat username
+  human_description:
+    en_US: Snapchat username. Enter a username, with or without the @.
+  llm_description: Snapchat username. Enter a username, with or without the @.
+  form: llm
+extra:
+  python:
+    source: tools/snapchat_profile_viewer.py

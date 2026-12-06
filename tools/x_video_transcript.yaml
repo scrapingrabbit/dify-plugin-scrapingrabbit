@@ -1,0 +1,22 @@
+identity:
+  name: x_video_transcript
+  author: scrapingrabbit
+  label:
+    en_US: X Video Transcript
+description:
+  human:
+    en_US: Get the spoken words of any X video as text.
+  llm: 'Get the spoken words of any X video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: X post link
+  human_description:
+    en_US: X post link. Paste the link of a post that has a video. x.com and twitter.com links both work.
+  llm_description: X post link. Paste the link of a post that has a video. x.com and twitter.com links both work.
+  form: llm
+extra:
+  python:
+    source: tools/x_video_transcript.py

@@ -1,0 +1,13 @@
+identity:
+  name: account_credits
+  author: scrapingrabbit
+  label:
+    en_US: Credit balance
+description:
+  human:
+    en_US: Your current balance.
+  llm: 'Your current balance. Free: it does not cost a credit, but it counts toward the rate limit.'
+parameters: []
+extra:
+  python:
+    source: tools/account_credits.py

@@ -1,0 +1,44 @@
+# ScrapingRabbit plugin for Dify
+
+Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 31 tools:
+
+- **Video:** YouTube, TikTok and X transcripts, YouTube comments, tags, channels and banners.
+- **Social:** Instagram, TikTok and Snapchat profiles and highlights, username checks, TikTok engagement rate.
+- **Shopping and apps:** Amazon and Walmart product search and keyword ideas, Amazon best sellers, App Store search and reviews.
+- **Search:** Google News, Google Maps businesses, Google Trends, Google autocomplete.
+- **SEO and email:** domain authority, website traffic, domain age, email verification, and your credit balance.
+
+Each tool returns the API's JSON, both as text for the model and as a JSON output that workflows can read.
+
+## Setup
+
+1. Install the plugin: from the Dify Marketplace once it is listed, or from this repo's [releases](https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit/releases) (Plugins > Install from local package file).
+2. Get an API key at [scrapingrabbit.com/login](https://scrapingrabbit.com/login). New accounts get 100 free credits, no card needed.
+3. In Dify, open Tools > ScrapingRabbit > Authorize and paste the key. Dify checks it with a free call.
+
+## Use
+
+- **Agent:** add the tools you need (for example YouTube Transcript and YouTube Comments) and ask "Summarise this video and what commenters think: <link>".
+- **Workflow:** add a tool node and map its input from a previous node; read fields from the node's `json` output.
+
+Most calls cost 1 credit, charged only when the call returns data. When the API refuses a call (bad link, private profile, no captions), the tool reports the reason and says that failed calls are not charged. Text output is capped at 60,000 characters, with a note when it is cut.
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md). The plugin sends tool inputs and your key to api.scrapingrabbit.com only.
+
+## Develop
+
+The 31 tool files are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
+
+```bash
+pip install -r requirements.txt pyyaml pytest
+python scripts/generate.py   # rewrites tools/ and the provider's tool list
+pytest                       # validates every file with Dify's own models and loader, and runs tools against a fake API
+```
+
+CI packages the plugin with Dify's CLI on every push. Pushing a tag that matches `version` in manifest.yaml (for example `v0.0.1`) attaches the `.difypkg` to a GitHub release.
+
+## License
+
+MIT

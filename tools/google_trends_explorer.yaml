@@ -1,0 +1,22 @@
+identity:
+  name: google_trends_explorer
+  author: scrapingrabbit
+  label:
+    en_US: Google Trends
+description:
+  human:
+    en_US: See how interest in a search term moved over the past year.
+  llm: 'See how interest in a search term moved over the past year. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Values are relative on a 0 to 100 scale, where 100 is the term''s own peak. They are not search counts. Very rare terms may have too little data to chart.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search term
+  human_description:
+    en_US: Search term. Type one search term.
+  llm_description: Search term. Type one search term.
+  form: llm
+extra:
+  python:
+    source: tools/google_trends_explorer.py

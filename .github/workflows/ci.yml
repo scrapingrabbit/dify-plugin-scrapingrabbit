@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Dify's official packaging CLI, pinned to a release of langgenius/dify-plugin-daemon.
+  DIFY_CLI_VERSION: "0.6.16"
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # only used on tags, to attach the package to a release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt pyyaml pytest
+      - run: python -m pytest -q -p no:warnings
+      - name: Package with the Dify CLI
+        run: |
+          curl -fsSL -o dify "https://github.com/langgenius/dify-plugin-daemon/releases/download/${DIFY_CLI_VERSION}/dify-plugin-linux-amd64"
+          chmod +x dify
+          ./dify plugin package . -o scrapingrabbit.difypkg
+          ls -l scrapingrabbit.difypkg
+          unzip -l scrapingrabbit.difypkg | tail -5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scrapingrabbit.difypkg
+          path: scrapingrabbit.difypkg
+      - name: Attach to a GitHub release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(python -c "import yaml;print(yaml.safe_load(open('manifest.yaml'))['version'])")"
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then echo "Tag $GITHUB_REF_NAME does not match manifest $VERSION"; exit 1; fi
+          gh release create "$GITHUB_REF_NAME" scrapingrabbit.difypkg --title "$GITHUB_REF_NAME" --notes "Install in Dify: Plugins > Install from local package file."

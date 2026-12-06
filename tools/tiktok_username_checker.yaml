@@ -1,0 +1,22 @@
+identity:
+  name: tiktok_username_checker
+  author: scrapingrabbit
+  label:
+    en_US: TikTok Username Availability
+description:
+  human:
+    en_US: See if a TikTok username is free, or who has it.
+  llm: 'See if a TikTok username is free, or who has it. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: TikTok username
+  human_description:
+    en_US: TikTok username. Type a username with or without the @, or paste a profile link.
+  llm_description: TikTok username. Type a username with or without the @, or paste a profile link.
+  form: llm
+extra:
+  python:
+    source: tools/tiktok_username_checker.py

@@ -1,0 +1,22 @@
+identity:
+  name: youtube_channel_viewer
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Channel
+description:
+  human:
+    en_US: See a channel's subscribers, views, video count and links.
+  llm: 'See a channel''s subscribers, views, video count and links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact.'
+parameters:
+- name: channel_id
+  type: string
+  required: true
+  label:
+    en_US: Channel handle or link
+  human_description:
+    en_US: Channel handle or link. Use a @handle, a channel link, or a channel ID that starts with UC.
+  llm_description: Channel handle or link. Use a @handle, a channel link, or a channel ID that starts with UC.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_channel_viewer.py

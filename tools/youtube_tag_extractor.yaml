@@ -1,0 +1,22 @@
+identity:
+  name: youtube_tag_extractor
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Tags
+description:
+  human:
+    en_US: See the tags and keywords any YouTube video uses.
+  llm: 'See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: YouTube video link
+  human_description:
+    en_US: YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID.
+  llm_description: YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_tag_extractor.py

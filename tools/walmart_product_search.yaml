@@ -1,0 +1,22 @@
+identity:
+  name: walmart_product_search
+  author: scrapingrabbit
+  label:
+    en_US: Walmart Product Search
+description:
+  human:
+    en_US: Search Walmart and compare products by price and rating.
+  llm: 'Search Walmart and compare products by price and rating. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Product search
+  human_description:
+    en_US: Product search. Type what you would search for on Walmart.
+  llm_description: Product search. Type what you would search for on Walmart.
+  form: llm
+extra:
+  python:
+    source: tools/walmart_product_search.py

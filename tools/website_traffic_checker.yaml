@@ -1,0 +1,22 @@
+identity:
+  name: website_traffic_checker
+  author: scrapingrabbit
+  label:
+    en_US: Website Traffic
+description:
+  human:
+    en_US: Estimate a site's organic search traffic and ranking keywords.
+  llm: 'Estimate a site''s organic search traffic and ranking keywords. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site''s own analytics. Brand-new sites and very small sites often show no data.'
+parameters:
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: Domain name
+  human_description:
+    en_US: Domain name. Enter a domain such as example.com. Links are cleaned up for you.
+  llm_description: Domain name. Enter a domain such as example.com. Links are cleaned up for you.
+  form: llm
+extra:
+  python:
+    source: tools/website_traffic_checker.py

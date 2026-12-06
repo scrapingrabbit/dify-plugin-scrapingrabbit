@@ -1,0 +1,22 @@
+identity:
+  name: youtube_channel_id_finder
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Channel ID
+description:
+  human:
+    en_US: Turn a YouTube @handle into the channel ID.
+  llm: 'Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way.'
+parameters:
+- name: handle
+  type: string
+  required: true
+  label:
+    en_US: Channel handle or link
+  human_description:
+    en_US: Channel handle or link. Enter a handle like @mkbhd, or a youtube.com/@handle link.
+  llm_description: Channel handle or link. Enter a handle like @mkbhd, or a youtube.com/@handle link.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_channel_id_finder.py

@@ -1,0 +1,22 @@
+identity:
+  name: tiktok_transcript
+  author: scrapingrabbit
+  label:
+    en_US: TikTok Transcript
+description:
+  human:
+    en_US: Get the spoken words of any TikTok video as text.
+  llm: 'Get the spoken words of any TikTok video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: TikTok video link
+  human_description:
+    en_US: TikTok video link. Paste the full video link. Short vm.tiktok.com links are not supported, open them first and copy the long link.
+  llm_description: TikTok video link. Paste the full video link. Short vm.tiktok.com links are not supported, open them first and copy the long link.
+  form: llm
+extra:
+  python:
+    source: tools/tiktok_transcript.py

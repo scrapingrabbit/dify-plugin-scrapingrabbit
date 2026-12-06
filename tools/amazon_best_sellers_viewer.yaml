@@ -1,0 +1,22 @@
+identity:
+  name: amazon_best_sellers_viewer
+  author: scrapingrabbit
+  label:
+    en_US: Amazon Best Sellers
+description:
+  human:
+    en_US: See the top-selling products in any Amazon category.
+  llm: 'See the top-selling products in any Amazon category. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com only, and the list changes through the day. A wrong category id returns no results.'
+parameters:
+- name: category_id
+  type: string
+  required: true
+  label:
+    en_US: Category id
+  human_description:
+    en_US: Category id. Use a category id such as electronics, books or home-garden. A sub-category looks like electronics/281407.
+  llm_description: Category id. Use a category id such as electronics, books or home-garden. A sub-category looks like electronics/281407.
+  form: llm
+extra:
+  python:
+    source: tools/amazon_best_sellers_viewer.py

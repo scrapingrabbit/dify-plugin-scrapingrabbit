@@ -1,0 +1,22 @@
+identity:
+  name: google_autocomplete
+  author: scrapingrabbit
+  label:
+    en_US: Google Autocomplete
+description:
+  human:
+    en_US: See the searches Google suggests as people type.
+  llm: 'See the searches Google suggests as people type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Start of a search
+  human_description:
+    en_US: Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next.
+  llm_description: Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next.
+  form: llm
+extra:
+  python:
+    source: tools/google_autocomplete.py

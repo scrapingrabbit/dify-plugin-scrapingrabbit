@@ -1,0 +1,22 @@
+identity:
+  name: domain_age_checker
+  author: scrapingrabbit
+  label:
+    en_US: Domain Age
+description:
+  human:
+    en_US: See when a domain was registered and how old it is.
+  llm: 'See when a domain was registered and how old it is. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result.'
+parameters:
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: Domain name
+  human_description:
+    en_US: Domain name. Enter a domain such as example.com. Links are cleaned up for you.
+  llm_description: Domain name. Enter a domain such as example.com. Links are cleaned up for you.
+  form: llm
+extra:
+  python:
+    source: tools/domain_age_checker.py

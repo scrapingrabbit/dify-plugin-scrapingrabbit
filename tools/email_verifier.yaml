@@ -1,0 +1,22 @@
+identity:
+  name: email_verifier
+  author: scrapingrabbit
+  label:
+    en_US: Email Verification
+description:
+  human:
+    en_US: Check the format, mail servers and type of any email address.
+  llm: 'Check the format, mail servers and type of any email address. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain''s mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee.'
+parameters:
+- name: email
+  type: string
+  required: true
+  label:
+    en_US: Email address
+  human_description:
+    en_US: Email address. Enter one email address.
+  llm_description: Email address. Enter one email address.
+  form: llm
+extra:
+  python:
+    source: tools/email_verifier.py

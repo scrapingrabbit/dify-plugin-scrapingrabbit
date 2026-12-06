@@ -1,0 +1,22 @@
+identity:
+  name: amazon_keyword_tool
+  author: scrapingrabbit
+  label:
+    en_US: Amazon Autocomplete
+description:
+  human:
+    en_US: See the searches Amazon suggests as shoppers type.
+  llm: 'See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Start of a search
+  human_description:
+    en_US: Start of a search. Type a word or phrase a shopper might start with.
+  llm_description: Start of a search. Type a word or phrase a shopper might start with.
+  form: llm
+extra:
+  python:
+    source: tools/amazon_keyword_tool.py

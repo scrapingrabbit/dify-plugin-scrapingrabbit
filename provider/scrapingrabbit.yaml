@@ -1,0 +1,60 @@
+identity:
+  author: scrapingrabbit
+  name: scrapingrabbit
+  label:
+    en_US: ScrapingRabbit
+  description:
+    en_US: Public web data as JSON. Video transcripts, social profiles, Amazon, Walmart and App Store data, Google News, Maps and Trends, and SEO checks. Calls cost credits only when they return data.
+  icon: icon.png
+  tags:
+  - search
+  - social
+  - videos
+  - business
+  - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API Key
+    placeholder:
+      en_US: sr_live_...
+    help:
+      en_US: Create a key at scrapingrabbit.com. New accounts get 100 free credits, no card needed.
+    url: https://scrapingrabbit.com/login
+tools:
+- tools/account_credits.yaml
+- tools/amazon_best_sellers_viewer.yaml
+- tools/amazon_keyword_tool.yaml
+- tools/amazon_product_search.yaml
+- tools/app_store_reviews_viewer.yaml
+- tools/app_store_search.yaml
+- tools/domain_age_checker.yaml
+- tools/domain_authority_checker.yaml
+- tools/email_verifier.yaml
+- tools/google_autocomplete.yaml
+- tools/google_maps_business_search.yaml
+- tools/google_news_search.yaml
+- tools/google_trends_explorer.yaml
+- tools/instagram_highlight_viewer.yaml
+- tools/instagram_profile_viewer.yaml
+- tools/instagram_username_checker.yaml
+- tools/snapchat_profile_viewer.yaml
+- tools/tiktok_engagement_rate_calculator.yaml
+- tools/tiktok_profile_viewer.yaml
+- tools/tiktok_transcript.yaml
+- tools/tiktok_username_checker.yaml
+- tools/walmart_keyword_tool.yaml
+- tools/walmart_product_search.yaml
+- tools/website_traffic_checker.yaml
+- tools/x_video_transcript.yaml
+- tools/youtube_banner_downloader.yaml
+- tools/youtube_channel_id_finder.yaml
+- tools/youtube_channel_viewer.yaml
+- tools/youtube_comment_extractor.yaml
+- tools/youtube_tag_extractor.yaml
+- tools/youtube_transcript.yaml
+extra:
+  python:
+    source: provider/scrapingrabbit.py

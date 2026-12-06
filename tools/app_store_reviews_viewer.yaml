@@ -1,0 +1,22 @@
+identity:
+  name: app_store_reviews_viewer
+  author: scrapingrabbit
+  label:
+    en_US: App Store Reviews
+description:
+  human:
+    en_US: Read what users say about any app on the App Store.
+  llm: 'Read what users say about any app on the App Store. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.'
+parameters:
+- name: product_id
+  type: string
+  required: true
+  label:
+    en_US: App Store link or app id
+  human_description:
+    en_US: App Store link or app id. Paste an App Store link, or the number after 'id' in it.
+  llm_description: App Store link or app id. Paste an App Store link, or the number after 'id' in it.
+  form: llm
+extra:
+  python:
+    source: tools/app_store_reviews_viewer.py

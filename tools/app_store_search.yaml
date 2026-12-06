@@ -1,0 +1,22 @@
+identity:
+  name: app_store_search
+  author: scrapingrabbit
+  label:
+    en_US: App Store Search
+description:
+  human:
+    en_US: Search the App Store and compare apps by rating and price.
+  llm: 'Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store''s own and changes over time.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: App name or topic
+  human_description:
+    en_US: App name or topic. Type an app name or what the app does.
+  llm_description: App name or topic. Type an app name or what the app does.
+  form: llm
+extra:
+  python:
+    source: tools/app_store_search.py

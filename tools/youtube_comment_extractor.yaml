@@ -1,0 +1,31 @@
+identity:
+  name: youtube_comment_extractor
+  author: scrapingrabbit
+  label:
+    en_US: YouTube Comments
+description:
+  human:
+    en_US: Read the top comments of any YouTube video with likes and replies.
+  llm: 'Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: YouTube video link
+  human_description:
+    en_US: YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID.
+  llm_description: YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID.
+  form: llm
+- name: next_page_token
+  type: string
+  required: false
+  label:
+    en_US: Get the next page of comments
+  human_description:
+    en_US: Get the next page of comments. Pass the pagination.next_page_token from the previous answer, unchanged. Each page is one call.
+  llm_description: Get the next page of comments. Pass the pagination.next_page_token from the previous answer, unchanged. Each page is one call.
+  form: llm
+extra:
+  python:
+    source: tools/youtube_comment_extractor.py
