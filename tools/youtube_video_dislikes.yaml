@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike.
-  llm: 'Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). YouTube no longer publishes dislikes: the numbers are estimates.'
+  llm: 'Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). YouTube no longer publishes dislikes: the numbers are estimates.'
 parameters:
 - name: url
   type: string

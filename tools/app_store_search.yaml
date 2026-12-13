@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search the App Store and compare apps by rating and price.
-  llm: 'Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store''s own and changes over time.'
+  llm: 'Search the App Store and compare apps by rating and price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store''s own and changes over time.'
 parameters:
 - name: query
   type: string

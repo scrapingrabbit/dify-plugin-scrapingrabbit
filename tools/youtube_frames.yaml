@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen.
-  llm: 'Links to a video''s sampled frames (YouTube''s storyboard sheets) with each frame''s position and time, to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds.'
+  llm: 'Links to a video''s sampled frames (YouTube''s storyboard sheets) with each frame''s position and time, to read what is on screen. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds.'
 parameters:
 - name: url
   type: string

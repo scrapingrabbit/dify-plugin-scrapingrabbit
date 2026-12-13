@@ -19,7 +19,7 @@ credentials_for_provider:
     placeholder:
       en_US: sr_live_...
     help:
-      en_US: Create a key at scrapingrabbit.com. New accounts get 100 free credits, no card needed.
+      en_US: Create a key at scrapingrabbit.com. New accounts get 1,000 free credits, no card needed.
     url: https://scrapingrabbit.com/login
 tools:
 - tools/account_credits.yaml

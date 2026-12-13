@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Read the top comments of any YouTube video with likes and replies.
-  llm: 'Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.'
+  llm: 'Read the top comments of any YouTube video with likes and replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.'
 parameters:
 - name: url
   type: string

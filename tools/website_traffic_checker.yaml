@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Estimate a site's organic search traffic and ranking keywords.
-  llm: 'Estimate a site''s organic search traffic and ranking keywords. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site''s own analytics. Brand-new sites and very small sites often show no data.'
+  llm: 'Estimate a site''s organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site''s own analytics. Brand-new sites and very small sites often show no data.'
 parameters:
 - name: domain
   type: string
