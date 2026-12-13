@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author.'
-  llm: 'One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id.'
+  llm: 'One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id.'
 parameters:
 - name: url
   type: string

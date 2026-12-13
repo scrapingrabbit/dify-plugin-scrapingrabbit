@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Read what users say about any app on the App Store.
-  llm: 'Read what users say about any app on the App Store. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.'
+  llm: 'Read what users say about any app on the App Store. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.'
 parameters:
 - name: product_id
   type: string

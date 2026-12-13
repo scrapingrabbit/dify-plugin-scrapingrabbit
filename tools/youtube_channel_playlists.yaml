@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'A channel''s playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more.'
-  llm: 'A channel''s playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.'
+  llm: 'A channel''s playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately.'
 parameters:
 - name: channel_id
   type: string

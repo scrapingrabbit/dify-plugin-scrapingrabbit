@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count.'
-  llm: 'Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+  llm: 'Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
 parameters:
 - name: query
   type: string

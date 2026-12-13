@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'One App Store app''s full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots.'
-  llm: 'One App Store app''s full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+  llm: 'One App Store app''s full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
 parameters:
 - name: product_id
   type: string

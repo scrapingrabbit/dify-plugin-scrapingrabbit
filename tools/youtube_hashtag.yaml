@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more.
-  llm: 'Videos or Shorts under a YouTube hashtag, with the hashtag''s video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.'
+  llm: 'Videos or Shorts under a YouTube hashtag, with the hashtag''s video and channel counts, plus a continuation for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately.'
 parameters:
 - name: tag
   type: string
