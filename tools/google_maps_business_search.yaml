@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Find local businesses with their ratings, phone numbers and websites.
-  llm: 'Find local businesses with their ratings, phone numbers and websites. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.'
+  llm: 'Find local businesses with their ratings, phone numbers and websites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.'
 parameters:
 - name: query
   type: string

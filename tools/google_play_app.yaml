@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'A Google Play app''s details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots.'
-  llm: 'A Google Play app''s details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 50 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+  llm: 'A Google Play app''s details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
 parameters:
 - name: app_id
   type: string
