@@ -77,6 +77,7 @@ tools:
 - tools/youtube_comment_replies.yaml
 - tools/youtube_frames.yaml
 - tools/youtube_hashtag.yaml
+- tools/youtube_playlist.yaml
 - tools/youtube_post.yaml
 - tools/youtube_search.yaml
 - tools/youtube_search_suggestions.yaml

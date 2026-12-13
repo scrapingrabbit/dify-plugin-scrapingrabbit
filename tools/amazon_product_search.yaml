@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search Amazon and compare products by rating and price.
-  llm: 'Search Amazon and compare products by rating and price. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price.'
+  llm: 'Search Amazon and compare products by rating and price. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, about 16 products, from Amazon.com. The API takes page to read on (1 to 20). Prices and stock change often, and some listings show no price.'
 parameters:
 - name: query
   type: string
@@ -16,6 +16,15 @@ parameters:
   human_description:
     en_US: Product search. Type what you would search for on Amazon.
   llm_description: Product search. Type what you would search for on Amazon.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Page of results, 1 to 20
+  human_description:
+    en_US: Page of results, 1 to 20. Defaults to 1. Each page is one call, charged separately.
+  llm_description: Page of results, 1 to 20. Defaults to 1. Each page is one call, charged separately.
   form: llm
 extra:
   python:

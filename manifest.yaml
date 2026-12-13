@@ -1,4 +1,4 @@
-version: 0.1.2
+version: 0.1.3
 type: plugin
 author: scrapingrabbit
 name: scrapingrabbit
@@ -18,7 +18,7 @@ plugins:
   tools:
     - provider/scrapingrabbit.yaml
 meta:
-  version: 0.1.2
+  version: 0.1.3
   arch:
     - amd64
     - arm64
