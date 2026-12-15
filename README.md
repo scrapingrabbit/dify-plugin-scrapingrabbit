@@ -1,6 +1,6 @@
 # ScrapingRabbit plugin for Dify
 
-Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 64 tools:
+Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 65 tools in version 0.1.3 (the live API has more: 144):
 
 - **Video:** YouTube, TikTok and X transcripts, YouTube search, search suggestions, transcript languages, frames, dislikes, sponsor segments, comments and replies, tags, channels, channel videos, playlists, posts and search, community posts, hashtags, trending Shorts and banners.
 - **Social:** Instagram, TikTok and Snapchat profiles and highlights, username checks, TikTok engagement rate.
@@ -36,7 +36,7 @@ See [PRIVACY.md](PRIVACY.md). The plugin sends tool inputs and your key to api.s
 
 ## Develop
 
-The 64 tool files are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
+The tool files (65 tools in version 0.1.3) are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
 
 ```bash
 pip install -r requirements.txt pyyaml pytest
