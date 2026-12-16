@@ -1,0 +1,31 @@
+identity:
+  name: twitch_videos
+  author: scrapingrabbit
+  label:
+    en_US: Twitch Videos
+description:
+  human:
+    en_US: A channel's newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail.
+  llm: 'A channel''s newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Twitch gives no further pages: one call returns up to 100 of the newest videos. has_more says whether older ones exist. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: A Twitch login, 1 to 25 letters, digits or underscores (a le
+  human_description:
+    en_US: A Twitch login, 1 to 25 letters, digits or underscores (a leading @ is fine).
+  llm_description: A Twitch login, 1 to 25 letters, digits or underscores (a leading @ is fine).
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Videos to return, 1 to 100
+  human_description:
+    en_US: Videos to return, 1 to 100. Defaults to 30.
+  llm_description: Videos to return, 1 to 100. Defaults to 30.
+  form: llm
+extra:
+  python:
+    source: tools/twitch_videos.py

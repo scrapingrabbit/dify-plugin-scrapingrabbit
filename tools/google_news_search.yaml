@@ -5,8 +5,8 @@ identity:
     en_US: Google News
 description:
   human:
-    en_US: Get the latest headlines on any topic from Google News.
-  llm: 'Get the latest headlines on any topic from Google News. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher''s own page. Results change often, so the list can differ from one hour to the next.'
+    en_US: Search Google News and export the headlines with source, date and link.
+  llm: 'Search Google News and export the headlines with source, date and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines, sources, dates and links only: Google News search results carry no article text or summary. Up to about 100 stories per search, in the order Google News lists them, which is not strictly newest first. Links open through Google News, which forwards to the publisher''s page. On this page, results are kept for 30 minutes, so the same search run again in that time shows the same list.'
 parameters:
 - name: query
   type: string
@@ -14,8 +14,8 @@ parameters:
   label:
     en_US: Topic or company
   human_description:
-    en_US: Topic or company. Type a topic, a company or a person.
-  llm_description: Topic or company. Type a topic, a company or a person.
+    en_US: Topic or company. A topic, company or person, up to 150 characters. Add when:7d for the last 7 days, or "quotes" for an exact phrase.
+  llm_description: Topic or company. A topic, company or person, up to 150 characters. Add when:7d for the last 7 days, or "quotes" for an exact phrase.
   form: llm
 extra:
   python:

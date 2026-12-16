@@ -1,0 +1,49 @@
+identity:
+  name: idealista_search
+  author: scrapingrabbit
+  label:
+    en_US: Idealista Search
+description:
+  human:
+    en_US: 'Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos.'
+  llm: 'Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: location
+  type: string
+  required: false
+  label:
+    en_US: 'Idealista''s location slug, the part after /venta-viviendas/ '
+  human_description:
+    en_US: Idealista's location slug, the part after /venta-viviendas/ in its links, like madrid-madrid or barcelona-barcelona. An unknown place is a 404.
+  llm_description: Idealista's location slug, the part after /venta-viviendas/ in its links, like madrid-madrid or barcelona-barcelona. An unknown place is a 404.
+  form: llm
+- name: operation
+  type: string
+  required: false
+  label:
+    en_US: sale or rent
+  human_description:
+    en_US: sale or rent. Defaults to sale.
+  llm_description: sale or rent. Defaults to sale.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Results page, 1 to 60
+  human_description:
+    en_US: Results page, 1 to 60. Defaults to 1.
+  llm_description: Results page, 1 to 60. Defaults to 1.
+  form: llm
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: 'Instead of location: an idealista.com homes search link, lik'
+  human_description:
+    en_US: 'Instead of location: an idealista.com homes search link, like https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/pagina-2.htm. Its operation and page are used.'
+  llm_description: 'Instead of location: an idealista.com homes search link, like https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/pagina-2.htm. Its operation and page are used.'
+  form: llm
+extra:
+  python:
+    source: tools/idealista_search.py

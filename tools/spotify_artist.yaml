@@ -1,0 +1,22 @@
+identity:
+  name: spotify_artist
+  author: scrapingrabbit
+  label:
+    en_US: Spotify Artist
+description:
+  human:
+    en_US: 'A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release.'
+  llm: 'A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Spotify artist link like https://open.spotify.com/artist/<
+  human_description:
+    en_US: A Spotify artist link like https://open.spotify.com/artist/<id>.
+  llm_description: A Spotify artist link like https://open.spotify.com/artist/<id>.
+  form: llm
+extra:
+  python:
+    source: tools/spotify_artist.py

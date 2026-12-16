@@ -1,0 +1,22 @@
+identity:
+  name: snapchat_spotlight
+  author: scrapingrabbit
+  label:
+    en_US: Snapchat Spotlight
+description:
+  human:
+    en_US: 'One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics.'
+  llm: 'One Snapchat Spotlight video: creator, description, upload date, views, likes, comments, shares, recommends, video and thumbnail links, sound and topics. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The description is Snapchat''s own auto-generated summary of the video. The caption and transcript are null when the video has none. An id that does not exist returns 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Spotlight link like https://www.snapchat.com/spotlight/<id
+  human_description:
+    en_US: A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.
+  llm_description: A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.
+  form: llm
+extra:
+  python:
+    source: tools/snapchat_spotlight.py

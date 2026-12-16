@@ -1,0 +1,67 @@
+identity:
+  name: kleinanzeigen_search
+  author: scrapingrabbit
+  label:
+    en_US: Kleinanzeigen Search
+description:
+  human:
+    en_US: 'Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link.'
+  llm: 'Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Results page, 1 to 50
+  human_description:
+    en_US: Results page, 1 to 50. Defaults to 1.
+  llm_description: Results page, 1 to 50. Defaults to 1.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: newest (the default) or price_low
+  human_description:
+    en_US: newest (the default) or price_low.
+  llm_description: newest (the default) or price_low.
+  form: llm
+- name: min_price
+  type: string
+  required: false
+  label:
+    en_US: Lowest price in euros
+  human_description:
+    en_US: Lowest price in euros. A whole number from 0 to 100000000.
+  llm_description: Lowest price in euros. A whole number from 0 to 100000000.
+  form: llm
+- name: max_price
+  type: string
+  required: false
+  label:
+    en_US: Highest price in euros
+  human_description:
+    en_US: Highest price in euros. A whole number from 0 to 100000000.
+  llm_description: Highest price in euros. A whole number from 0 to 100000000.
+  form: llm
+- name: location_id
+  type: string
+  required: false
+  label:
+    en_US: Kleinanzeigen's numeric location id, like 3331 for Berlin
+  human_description:
+    en_US: Kleinanzeigen's numeric location id, like 3331 for Berlin. A whole number from 0 to 99999999.
+  llm_description: Kleinanzeigen's numeric location id, like 3331 for Berlin. A whole number from 0 to 99999999.
+  form: llm
+extra:
+  python:
+    source: tools/kleinanzeigen_search.py

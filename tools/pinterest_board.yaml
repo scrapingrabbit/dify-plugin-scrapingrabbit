@@ -1,0 +1,31 @@
+identity:
+  name: pinterest_board
+  author: scrapingrabbit
+  label:
+    en_US: Pinterest Board
+description:
+  human:
+    en_US: A Pinterest board's details (owner, pin count, followers, sections, cover) and its pins, with a cursor for more.
+  llm: 'A Pinterest board''s details (owner, pin count, followers, sections, cover) and its pins, with a cursor for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Logged-out Pinterest gives these pins an obfuscated e1_ id and no url, so they usually carry no url and an id that /pinterest/pin cannot use. That route needs a pin link from elsewhere. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Pinterest board link like https://www.pinterest.com/<usern
+  human_description:
+    en_US: A Pinterest board link like https://www.pinterest.com/<username>/<board>/.
+  llm_description: A Pinterest board link like https://www.pinterest.com/<username>/<board>/.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The cursor from the previous page's response
+  human_description:
+    en_US: The cursor from the previous page's response.
+  llm_description: The cursor from the previous page's response.
+  form: llm
+extra:
+  python:
+    source: tools/pinterest_board.py

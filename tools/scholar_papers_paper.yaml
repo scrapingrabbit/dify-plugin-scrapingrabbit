@@ -1,0 +1,22 @@
+identity:
+  name: scholar_papers_paper
+  author: scrapingrabbit
+  label:
+    en_US: Research Paper Details
+description:
+  human:
+    en_US: 'One paper in full: title, year, abstract, venue, citation count, open-access PDF link, DOI and other ids, authors, and up to 25 of the papers it cites.'
+  llm: 'One paper in full: title, year, abstract, venue, citation count, open-access PDF link, DOI and other ids, authors, and up to 25 of the papers it cites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). A paper that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: id
+  type: string
+  required: true
+  label:
+    en_US: 'An OpenAlex paper id like W2626778328, an openalex.org link '
+  human_description:
+    en_US: An OpenAlex paper id like W2626778328, an openalex.org link to one, or a DOI (10.1126/science.1231143, doi:10..., or a doi.org link).
+  llm_description: An OpenAlex paper id like W2626778328, an openalex.org link to one, or a DOI (10.1126/science.1231143, doi:10..., or a doi.org link).
+  form: llm
+extra:
+  python:
+    source: tools/scholar_papers_paper.py

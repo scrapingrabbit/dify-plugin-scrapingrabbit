@@ -1,0 +1,32 @@
+identity:
+  name: amazon_product
+  author: scrapingrabbit
+  label:
+    en_US: Amazon Product
+description:
+  human:
+    en_US: 'One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and "Customers say" summary when the page shows them.'
+  llm: 'One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and "Customers say" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon sometimes answers with a variant''s page. The answer carries asin (the page''s ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the "Customers say" text and reviews.review_highlights lists topics, each with its sentiment,
+    Amazon''s mention counts and short quotes. Both are left out when the page has no highlights.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN>
+  human_description:
+    en_US: An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN> in it, on amazon.com, .co.uk, .de, .fr, .it, .es, .nl, .se, .pl, .com.be, .com.tr, .ca, .com.mx, .com.br, .in, .co.jp, .com.au, .sg, .ae, .sa or .eg.
+  llm_description: An Amazon product link with /dp/<ASIN> or /gp/product/<ASIN> in it, on amazon.com, .co.uk, .de, .fr, .it, .es, .nl, .se, .pl, .com.be, .com.tr, .ca, .com.mx, .com.br, .in, .co.jp, .com.au, .sg, .ae, .sa or .eg.
+  form: llm
+- name: timeout
+  type: string
+  required: false
+  label:
+    en_US: Milliseconds per fetch attempt, 5000 to 60000
+  human_description:
+    en_US: 'Milliseconds per fetch attempt, 5000 to 60000. It can only shorten attempts: each one stops at 8.5 s and the whole call by about 25 s. Defaults to 30000.'
+  llm_description: 'Milliseconds per fetch attempt, 5000 to 60000. It can only shorten attempts: each one stops at 8.5 s and the whole call by about 25 s. Defaults to 30000.'
+  form: llm
+extra:
+  python:
+    source: tools/amazon_product.py

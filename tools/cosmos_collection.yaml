@@ -1,0 +1,22 @@
+identity:
+  name: cosmos_collection
+  author: scrapingrabbit
+  label:
+    en_US: Cosmos Collection
+description:
+  human:
+    en_US: 'One Cosmos collection: name, link, description, post count, cover image and owner.'
+  llm: 'One Cosmos collection: name, link, description, post count, cover image and owner. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Cosmos collection link like https://www.cosmos.so/<usernam
+  human_description:
+    en_US: A Cosmos collection link like https://www.cosmos.so/<username>/<collection>.
+  llm_description: A Cosmos collection link like https://www.cosmos.so/<username>/<collection>.
+  form: llm
+extra:
+  python:
+    source: tools/cosmos_collection.py

@@ -1,0 +1,22 @@
+identity:
+  name: yahoo_finance_search
+  author: scrapingrabbit
+  label:
+    en_US: Yahoo Finance Search
+description:
+  human:
+    en_US: 'Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers.'
+  llm: 'Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers. Up to 10 of each. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+extra:
+  python:
+    source: tools/yahoo_finance_search.py

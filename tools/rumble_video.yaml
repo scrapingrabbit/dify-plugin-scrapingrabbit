@@ -1,0 +1,22 @@
+identity:
+  name: rumble_video
+  author: scrapingrabbit
+  label:
+    en_US: Rumble Video
+description:
+  human:
+    en_US: 'One Rumble video: title, channel, length, resolution, thumbnail and embed link.'
+  llm: 'One Rumble video: title, channel, length, resolution, thumbnail and embed link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Rumble video link like https://rumble.com/v<id>-<title>.ht
+  human_description:
+    en_US: A Rumble video link like https://rumble.com/v<id>-<title>.html.
+  llm_description: A Rumble video link like https://rumble.com/v<id>-<title>.html.
+  form: llm
+extra:
+  python:
+    source: tools/rumble_video.py

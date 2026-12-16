@@ -1,0 +1,31 @@
+identity:
+  name: home_depot_product
+  author: scrapingrabbit
+  label:
+    en_US: Home Depot Product
+description:
+  human:
+    en_US: 'One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images.'
+  llm: 'One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send id or url. An unknown item is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: id
+  type: string
+  required: false
+  label:
+    en_US: The 9-digit Home Depot item id, like 325479354
+  human_description:
+    en_US: The 9-digit Home Depot item id, like 325479354.
+  llm_description: The 9-digit Home Depot item id, like 325479354.
+  form: llm
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: 'Instead of id: a homedepot.com product link (/p/...)'
+  human_description:
+    en_US: 'Instead of id: a homedepot.com product link (/p/...).'
+  llm_description: 'Instead of id: a homedepot.com product link (/p/...).'
+  form: llm
+extra:
+  python:
+    source: tools/home_depot_product.py

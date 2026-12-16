@@ -1,0 +1,22 @@
+identity:
+  name: yahoo_finance_quote
+  author: scrapingrabbit
+  label:
+    en_US: Yahoo Finance Quote
+description:
+  human:
+    en_US: 'Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date.'
+  llm: 'Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: symbols
+  type: string
+  required: true
+  label:
+    en_US: 1 to 50 tickers, comma separated, like AAPL,MSFT,BTC-USD,^GS
+  human_description:
+    en_US: 1 to 50 tickers, comma separated, like AAPL,MSFT,BTC-USD,^GSPC.
+  llm_description: 1 to 50 tickers, comma separated, like AAPL,MSFT,BTC-USD,^GSPC.
+  form: llm
+extra:
+  python:
+    source: tools/yahoo_finance_quote.py

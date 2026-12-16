@@ -1,0 +1,22 @@
+identity:
+  name: apple_music_artist
+  author: scrapingrabbit
+  label:
+    en_US: Apple Music Artist
+description:
+  human:
+    en_US: 'An Apple Music artist: name, genre, link and the artist''s albums and songs.'
+  llm: 'An Apple Music artist: name, genre, link and the artist''s albums and songs. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: An Apple Music artist link like https://music.apple.com/us/a
+  human_description:
+    en_US: An Apple Music artist link like https://music.apple.com/us/artist/<name>/<id>.
+  llm_description: An Apple Music artist link like https://music.apple.com/us/artist/<name>/<id>.
+  form: llm
+extra:
+  python:
+    source: tools/apple_music_artist.py

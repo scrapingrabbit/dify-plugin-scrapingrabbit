@@ -1,0 +1,31 @@
+identity:
+  name: kwai_posts
+  author: scrapingrabbit
+  label:
+    en_US: Kwai Posts
+description:
+  human:
+    en_US: A Kwai account's posts, 20 per page, newest first, with caption, hashtags, date, views, likes, comments, shares, size, cover and video link.
+  llm: 'A Kwai account''s posts, 20 per page, newest first, with caption, hashtags, date, views, likes, comments, shares, size, cover and video link. Pinned post ids are listed separately, on the first page only. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A private account''s posts are answered with an error and are not charged. The video and cover links are Kwai CDN links: save the file if you need it, do not rely on the link staying valid. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: A Kwai handle, 2 to 40 letters, digits, periods, underscores
+  human_description:
+    en_US: A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine).
+  llm_description: A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine).
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor from the previous page's response
+  human_description:
+    en_US: The next_cursor from the previous page's response.
+  llm_description: The next_cursor from the previous page's response.
+  form: llm
+extra:
+  python:
+    source: tools/kwai_posts.py

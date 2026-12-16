@@ -1,0 +1,76 @@
+identity:
+  name: airbnb_search
+  author: scrapingrabbit
+  label:
+    en_US: Airbnb Search
+description:
+  human:
+    en_US: 'Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages.'
+  llm: 'Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: location
+  type: string
+  required: true
+  label:
+    en_US: A place as you would type it on Airbnb, up to 150 characters
+  human_description:
+    en_US: A place as you would type it on Airbnb, up to 150 characters.
+  llm_description: A place as you would type it on Airbnb, up to 150 characters.
+  form: llm
+- name: check_in
+  type: string
+  required: false
+  label:
+    en_US: Arrival date, like 2027-02-10
+  human_description:
+    en_US: Arrival date, like 2027-02-10. Send with check_out for prices of that stay.
+  llm_description: Arrival date, like 2027-02-10. Send with check_out for prices of that stay.
+  form: llm
+- name: check_out
+  type: string
+  required: false
+  label:
+    en_US: Departure date, like 2027-02-14
+  human_description:
+    en_US: Departure date, like 2027-02-14. Must be after check_in.
+  llm_description: Departure date, like 2027-02-14. Must be after check_in.
+  form: llm
+- name: adults
+  type: string
+  required: false
+  label:
+    en_US: Adults, 1 to 16
+  human_description:
+    en_US: Adults, 1 to 16. Defaults to 1.
+  llm_description: Adults, 1 to 16. Defaults to 1.
+  form: llm
+- name: children
+  type: string
+  required: false
+  label:
+    en_US: Children, 0 to 15
+  human_description:
+    en_US: Children, 0 to 15. Defaults to 0.
+  llm_description: Children, 0 to 15. Defaults to 0.
+  form: llm
+- name: currency
+  type: string
+  required: false
+  label:
+    en_US: Three-letter currency code for prices, like USD or EUR
+  human_description:
+    en_US: Three-letter currency code for prices, like USD or EUR. Defaults to USD.
+  llm_description: Three-letter currency code for prices, like USD or EUR. Defaults to USD.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: 'A page cursor from page_cursors (or next_page_cursor) in an '
+  human_description:
+    en_US: A page cursor from page_cursors (or next_page_cursor) in an earlier answer.
+  llm_description: A page cursor from page_cursors (or next_page_cursor) in an earlier answer.
+  form: llm
+extra:
+  python:
+    source: tools/airbnb_search.py

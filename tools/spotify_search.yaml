@@ -1,0 +1,40 @@
+identity:
+  name: spotify_search
+  author: scrapingrabbit
+  label:
+    en_US: Spotify Search
+description:
+  human:
+    en_US: Search Spotify for tracks, artists, albums, playlists, podcasts and episodes.
+  llm: 'Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 200 characters
+  human_description:
+    en_US: Search words, up to 200 characters.
+  llm_description: Search words, up to 200 characters.
+  form: llm
+- name: type
+  type: string
+  required: false
+  label:
+    en_US: 'What to search: all, tracks, artists, albums, playlists, pod'
+  human_description:
+    en_US: 'What to search: all, tracks, artists, albums, playlists, podcasts or episodes. Defaults to all.'
+  llm_description: 'What to search: all, tracks, artists, albums, playlists, podcasts or episodes. Defaults to all.'
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Results per type, 1 to 30
+  human_description:
+    en_US: Results per type, 1 to 30. Defaults to 10.
+  llm_description: Results per type, 1 to 30. Defaults to 10.
+  form: llm
+extra:
+  python:
+    source: tools/spotify_search.py

@@ -1,0 +1,31 @@
+identity:
+  name: scholar_papers_author
+  author: scrapingrabbit
+  label:
+    en_US: Researcher Profile
+description:
+  human:
+    en_US: 'A researcher''s profile: name, affiliations, paper and citation counts, h-index, ORCID and other ids, and their most cited papers.'
+  llm: 'A researcher''s profile: name, affiliations, paper and citation counts, h-index, ORCID and other ids, and their most cited papers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). An author that cannot be found returns 404 and is not charged. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: id
+  type: string
+  required: true
+  label:
+    en_US: An OpenAlex author id like A5103024730 (from Researcher Sear
+  human_description:
+    en_US: An OpenAlex author id like A5103024730 (from Researcher Search), or an ORCID like 0000-0002-7794-2085 (a orcid.org or openalex.org link works too).
+  llm_description: An OpenAlex author id like A5103024730 (from Researcher Search), or an ORCID like 0000-0002-7794-2085 (a orcid.org or openalex.org link works too).
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Most cited papers to include, 1 to 100
+  human_description:
+    en_US: Most cited papers to include, 1 to 100. Defaults to 10.
+  llm_description: Most cited papers to include, 1 to 100. Defaults to 10.
+  form: llm
+extra:
+  python:
+    source: tools/scholar_papers_author.py

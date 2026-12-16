@@ -1,0 +1,58 @@
+identity:
+  name: scholar_papers_search
+  author: scrapingrabbit
+  label:
+    en_US: Research Paper Search
+description:
+  human:
+    en_US: 'Search scholarly papers by keywords: title, year, abstract, venue, citation and reference counts, open-access PDF link, DOI and other ids, and authors.'
+  llm: 'Search scholarly papers by keywords: title, year, abstract, venue, citation and reference counts, open-access PDF link, DOI and other ids, and authors. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Each page is one call, charged separately. total is the number of matches, and next is the offset of the following page (null on the last one). The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 300 characters
+  human_description:
+    en_US: Search words, up to 300 characters.
+  llm_description: Search words, up to 300 characters.
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Papers per page, 1 to 100
+  human_description:
+    en_US: Papers per page, 1 to 100. Defaults to 10.
+  llm_description: Papers per page, 1 to 100. Defaults to 10.
+  form: llm
+- name: offset
+  type: string
+  required: false
+  label:
+    en_US: Papers to skip, 0 to 9999
+  human_description:
+    en_US: Papers to skip, 0 to 9999. Defaults to 0. Use the next value from the response for the following page.
+  llm_description: Papers to skip, 0 to 9999. Defaults to 0. Use the next value from the response for the following page.
+  form: llm
+- name: year
+  type: string
+  required: false
+  label:
+    en_US: One year (2020), a range (2018-2022), or open-ended (2020- f
+  human_description:
+    en_US: One year (2020), a range (2018-2022), or open-ended (2020- for 2020 and later, -2015 for 2015 and earlier). Years start at 1000.
+  llm_description: One year (2020), a range (2018-2022), or open-ended (2020- for 2020 and later, -2015 for 2015 and earlier). Years start at 1000.
+  form: llm
+- name: fields
+  type: string
+  required: false
+  label:
+    en_US: 'Comma-separated fields to keep in each paper: paperId, title'
+  human_description:
+    en_US: 'Comma-separated fields to keep in each paper: paperId, title, year, abstract, venue, citationCount, referenceCount, openAccessPdf, externalIds, authors, url. Defaults to all.'
+  llm_description: 'Comma-separated fields to keep in each paper: paperId, title, year, abstract, venue, citationCount, referenceCount, openAccessPdf, externalIds, authors, url. Defaults to all.'
+  form: llm
+extra:
+  python:
+    source: tools/scholar_papers_search.py

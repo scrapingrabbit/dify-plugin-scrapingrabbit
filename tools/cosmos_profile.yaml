@@ -1,0 +1,22 @@
+identity:
+  name: cosmos_profile
+  author: scrapingrabbit
+  label:
+    en_US: Cosmos Profile
+description:
+  human:
+    en_US: 'A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links.'
+  llm: 'A Cosmos profile: name, bio, avatar, website, premium status, post and collection counts and social links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: handle
+  type: string
+  required: true
+  label:
+    en_US: A Cosmos username, up to 40 letters, digits, dots, dashes or
+  human_description:
+    en_US: A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).
+  llm_description: A Cosmos username, up to 40 letters, digits, dots, dashes or underscores (a leading @ is fine).
+  form: llm
+extra:
+  python:
+    source: tools/cosmos_profile.py

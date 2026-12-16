@@ -1,0 +1,22 @@
+identity:
+  name: pinterest_pin
+  author: scrapingrabbit
+  label:
+    en_US: Pinterest Pin
+description:
+  human:
+    en_US: 'One Pinterest pin: title, description, image, video, outbound link, saves, comments, pinner and board.'
+  llm: 'One Pinterest pin: title, description, image, video, outbound link, saves, comments, pinner and board. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Pinterest pin link like https://www.pinterest.com/pin/<id>
+  human_description:
+    en_US: A Pinterest pin link like https://www.pinterest.com/pin/<id>/.
+  llm_description: A Pinterest pin link like https://www.pinterest.com/pin/<id>/.
+  form: llm
+extra:
+  python:
+    source: tools/pinterest_pin.py
