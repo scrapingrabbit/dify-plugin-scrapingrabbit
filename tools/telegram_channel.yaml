@@ -1,0 +1,22 @@
+identity:
+  name: telegram_channel
+  author: scrapingrabbit
+  label:
+    en_US: Telegram Channel
+description:
+  human:
+    en_US: 'A public Telegram channel: title, description, photo, exact subscriber count and verification.'
+  llm: 'A public Telegram channel: title, description, photo, exact subscriber count and verification. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public channels with a web preview work. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: channel
+  type: string
+  required: true
+  label:
+    en_US: 'A public channel name like durov (a leading @ is fine) or a '
+  human_description:
+    en_US: A public channel name like durov (a leading @ is fine) or a t.me link to it.
+  llm_description: A public channel name like durov (a leading @ is fine) or a t.me link to it.
+  form: llm
+extra:
+  python:
+    source: tools/telegram_channel.py

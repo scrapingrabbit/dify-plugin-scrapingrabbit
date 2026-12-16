@@ -1,0 +1,22 @@
+identity:
+  name: apple_music_album
+  author: scrapingrabbit
+  label:
+    en_US: Apple Music Album
+description:
+  human:
+    en_US: 'An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list.'
+  llm: 'An Apple Music album: name, artist, release date, genre, copyright, price, artwork and the track list. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: An Apple Music album link like https://music.apple.com/us/al
+  human_description:
+    en_US: An Apple Music album link like https://music.apple.com/us/album/<name>/<id>. A link to one song of an album (with ?i=) belongs to the track endpoint.
+  llm_description: An Apple Music album link like https://music.apple.com/us/album/<name>/<id>. A link to one song of an album (with ?i=) belongs to the track endpoint.
+  form: llm
+extra:
+  python:
+    source: tools/apple_music_album.py

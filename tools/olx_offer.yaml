@@ -1,0 +1,31 @@
+identity:
+  name: olx_offer
+  author: scrapingrabbit
+  label:
+    en_US: OLX Offer
+description:
+  human:
+    en_US: 'One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos.'
+  llm: 'One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos. A removed ad is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send the country the ad is on; an id from another OLX site is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: id
+  type: string
+  required: true
+  label:
+    en_US: The numeric OLX offer id, from the search endpoint
+  human_description:
+    en_US: The numeric OLX offer id, from the search endpoint.
+  llm_description: The numeric OLX offer id, from the search endpoint.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: 'Which OLX site: pl (olx.pl), ro, pt, bg, ua or kz'
+  human_description:
+    en_US: 'Which OLX site: pl (olx.pl), ro, pt, bg, ua or kz. Defaults to pl.'
+  llm_description: 'Which OLX site: pl (olx.pl), ro, pt, bg, ua or kz. Defaults to pl.'
+  form: llm
+extra:
+  python:
+    source: tools/olx_offer.py

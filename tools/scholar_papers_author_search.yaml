@@ -1,0 +1,31 @@
+identity:
+  name: scholar_papers_author_search
+  author: scrapingrabbit
+  label:
+    en_US: Researcher Search
+description:
+  human:
+    en_US: 'Find researchers by name: matching author profiles with their id, affiliations, paper and citation counts and h-index.'
+  llm: 'Find researchers by name: matching author profiles with their id, affiliations, paper and citation counts and h-index. Use the id with Researcher Profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Data comes from OpenAlex (a DOI that OpenAlex lacks is filled in from Crossref), not from Google Scholar. The response fields follow an academic-graph shape (paperId, citationCount, externalIds, authors). Returns one page only: there is no offset, so next is always null. The backend allows 30 requests a minute per IP, and the gateway has its own limit on top. Over either you get 429, which is not charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 300 characters
+  human_description:
+    en_US: Search words, up to 300 characters.
+  llm_description: Search words, up to 300 characters.
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Authors to return, 1 to 50
+  human_description:
+    en_US: Authors to return, 1 to 50. Defaults to 10.
+  llm_description: Authors to return, 1 to 50. Defaults to 10.
+  form: llm
+extra:
+  python:
+    source: tools/scholar_papers_author_search.py

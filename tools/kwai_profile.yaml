@@ -1,0 +1,22 @@
+identity:
+  name: kwai_profile
+  author: scrapingrabbit
+  label:
+    en_US: Kwai Profile
+description:
+  human:
+    en_US: 'A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts.'
+  llm: 'A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account still returns its profile, with private set to true. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: A Kwai handle, 2 to 40 letters, digits, periods, underscores
+  human_description:
+    en_US: A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine).
+  llm_description: A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine).
+  form: llm
+extra:
+  python:
+    source: tools/kwai_profile.py

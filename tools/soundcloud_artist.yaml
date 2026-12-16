@@ -1,0 +1,22 @@
+identity:
+  name: soundcloud_artist
+  author: scrapingrabbit
+  label:
+    en_US: SoundCloud Artist
+description:
+  human:
+    en_US: 'A SoundCloud profile: name, bio, city, avatar, follower, following, track, playlist and like counts, and verification.'
+  llm: 'A SoundCloud profile: name, bio, city, avatar, follower, following, track, playlist and like counts, and verification. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A SoundCloud profile link like https://soundcloud.com/<user>
+  human_description:
+    en_US: A SoundCloud profile link like https://soundcloud.com/<user>.
+  llm_description: A SoundCloud profile link like https://soundcloud.com/<user>.
+  form: llm
+extra:
+  python:
+    source: tools/soundcloud_artist.py

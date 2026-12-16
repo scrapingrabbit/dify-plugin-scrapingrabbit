@@ -1,0 +1,31 @@
+identity:
+  name: pinterest_user_pins
+  author: scrapingrabbit
+  label:
+    en_US: Pinterest User Pins
+description:
+  human:
+    en_US: The pins a Pinterest user created, about 25 per page, newest first.
+  llm: 'The pins a Pinterest user created, about 25 per page, newest first. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: A Pinterest username, 1 to 30 letters, digits or underscores
+  human_description:
+    en_US: A Pinterest username, 1 to 30 letters, digits or underscores (a leading @ is fine).
+  llm_description: A Pinterest username, 1 to 30 letters, digits or underscores (a leading @ is fine).
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The cursor from the previous page's response
+  human_description:
+    en_US: The cursor from the previous page's response.
+  llm_description: The cursor from the previous page's response.
+  form: llm
+extra:
+  python:
+    source: tools/pinterest_user_pins.py

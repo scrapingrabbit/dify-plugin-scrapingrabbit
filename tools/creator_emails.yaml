@@ -1,0 +1,31 @@
+identity:
+  name: creator_emails
+  author: scrapingrabbit
+  label:
+    en_US: Creator Emails
+description:
+  human:
+    en_US: 'Public contact emails for a creator, found from a handle: the profile''s own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from.'
+  llm: 'Public contact emails for a creator, found from a handle: the profile''s own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time returns 504. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read. Twitter reads need a scraper account on our side and can answer 503 when none is available; that answer is never charged. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: platform
+  type: string
+  required: true
+  label:
+    en_US: 'The creator''s platform: instagram, tiktok, youtube, twitter,'
+  human_description:
+    en_US: 'The creator''s platform: instagram, tiktok, youtube, twitter, linkedin, twitch or facebook.'
+  llm_description: 'The creator''s platform: instagram, tiktok, youtube, twitter, linkedin, twitch or facebook.'
+  form: llm
+- name: handle
+  type: string
+  required: true
+  label:
+    en_US: The creator's handle (a leading @ is fine), or a link to the
+  human_description:
+    en_US: The creator's handle (a leading @ is fine), or a link to their profile. For YouTube, a channel id, @handle or channel link.
+  llm_description: The creator's handle (a leading @ is fine), or a link to their profile. For YouTube, a channel id, @handle or channel link.
+  form: llm
+extra:
+  python:
+    source: tools/creator_emails.py

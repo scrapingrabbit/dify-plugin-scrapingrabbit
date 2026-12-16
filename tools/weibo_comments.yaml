@@ -1,0 +1,31 @@
+identity:
+  name: weibo_comments
+  author: scrapingrabbit
+  label:
+    en_US: Weibo Comments
+description:
+  human:
+    en_US: 'Comments on a Weibo post: text, author, time and like count, with a cursor for the next page.'
+  llm: 'Comments on a Weibo post: text, author, time and like count, with a cursor for the next page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: id
+  type: string
+  required: true
+  label:
+    en_US: A Weibo post id (numeric like 5375068964397170, or short lik
+  human_description:
+    en_US: A Weibo post id (numeric like 5375068964397170, or short like RvuSYirU6) or its weibo.com / m.weibo.cn link.
+  llm_description: A Weibo post id (numeric like 5375068964397170, or short like RvuSYirU6) or its weibo.com / m.weibo.cn link.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor from the previous page
+  human_description:
+    en_US: The next_cursor from the previous page.
+  llm_description: The next_cursor from the previous page.
+  form: llm
+extra:
+  python:
+    source: tools/weibo_comments.py

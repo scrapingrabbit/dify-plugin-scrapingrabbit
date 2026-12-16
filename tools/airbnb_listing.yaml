@@ -1,0 +1,31 @@
+identity:
+  name: airbnb_listing
+  author: scrapingrabbit
+  label:
+    en_US: Airbnb Listing
+description:
+  human:
+    en_US: 'One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos.'
+  llm: 'One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: listing_id
+  type: string
+  required: false
+  label:
+    en_US: 'The Airbnb listing id: the number after /rooms/ in its link'
+  human_description:
+    en_US: 'The Airbnb listing id: the number after /rooms/ in its link.'
+  llm_description: 'The Airbnb listing id: the number after /rooms/ in its link.'
+  form: llm
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: 'Instead of listing_id: an Airbnb listing link (…/rooms/<id>,'
+  human_description:
+    en_US: 'Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site).'
+  llm_description: 'Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site).'
+  form: llm
+extra:
+  python:
+    source: tools/airbnb_listing.py

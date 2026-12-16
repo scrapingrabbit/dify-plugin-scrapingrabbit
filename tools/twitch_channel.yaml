@@ -1,0 +1,22 @@
+identity:
+  name: twitch_channel
+  author: scrapingrabbit
+  label:
+    en_US: Twitch Channel
+description:
+  human:
+    en_US: 'A Twitch channel: name, bio, avatar, banner, followers, partner and affiliate status, social links and, when live, the stream title, game and viewers.'
+  llm: 'A Twitch channel: name, bio, avatar, banner, followers, partner and affiliate status, social links and, when live, the stream title, game and viewers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). socials can be null: Twitch''s integrity check fails from a datacenter IP, and the rest of the profile still comes back. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: A Twitch login, 1 to 25 letters, digits or underscores (a le
+  human_description:
+    en_US: A Twitch login, 1 to 25 letters, digits or underscores (a leading @ is fine).
+  llm_description: A Twitch login, 1 to 25 letters, digits or underscores (a leading @ is fine).
+  form: llm
+extra:
+  python:
+    source: tools/twitch_channel.py

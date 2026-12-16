@@ -1,0 +1,22 @@
+identity:
+  name: snapchat_spotlight_comments
+  author: scrapingrabbit
+  label:
+    en_US: Snapchat Spotlight Comments
+description:
+  human:
+    en_US: 'The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time.'
+  llm: 'The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page is public: later pages are not available without the app, so has_more can be true while there is no way to read on. Author names are Snapchat display names. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Spotlight link like https://www.snapchat.com/spotlight/<id
+  human_description:
+    en_US: A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.
+  llm_description: A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>.
+  form: llm
+extra:
+  python:
+    source: tools/snapchat_spotlight_comments.py

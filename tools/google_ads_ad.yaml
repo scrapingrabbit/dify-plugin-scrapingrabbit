@@ -1,0 +1,31 @@
+identity:
+  name: google_ads_ad
+  author: scrapingrabbit
+  label:
+    en_US: Google Ads Transparency Ad
+description:
+  human:
+    en_US: 'One ad from the Google Ads Transparency Center: advertiser, format, last shown, regions shown and every variation with its image.'
+  llm: 'One ad from the Google Ads Transparency Center: advertiser, format, last shown, regions shown and every variation with its image. Get both ids from the ads endpoint. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+parameters:
+- name: advertiser_id
+  type: string
+  required: true
+  label:
+    en_US: The advertiser id, like AR16735076323512287233
+  human_description:
+    en_US: The advertiser id, like AR16735076323512287233.
+  llm_description: The advertiser id, like AR16735076323512287233.
+  form: llm
+- name: creative_id
+  type: string
+  required: true
+  label:
+    en_US: 'The ad''s creative id, like CR08484288644310368257 (from the '
+  human_description:
+    en_US: The ad's creative id, like CR08484288644310368257 (from the ads endpoint).
+  llm_description: The ad's creative id, like CR08484288644310368257 (from the ads endpoint).
+  form: llm
+extra:
+  python:
+    source: tools/google_ads_ad.py

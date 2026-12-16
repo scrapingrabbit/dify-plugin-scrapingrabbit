@@ -1,0 +1,121 @@
+identity:
+  name: autoscout24_search
+  author: scrapingrabbit
+  label:
+    en_US: AutoScout24 Search
+description:
+  human:
+    en_US: 'Used and new cars for sale on AutoScout24 (Europe) by make and model: price, price rating, mileage, first registration, fuel, gearbox, power, location, dealer and photos.'
+  llm: 'Used and new cars for sale on AutoScout24 (Europe) by make and model: price, price rating, mileage, first registration, fuel, gearbox, power, location, dealer and photos. About 20 cars a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+parameters:
+- name: make
+  type: string
+  required: true
+  label:
+    en_US: 'The make as in AutoScout24''s links, like bmw, mercedes-benz '
+  human_description:
+    en_US: The make as in AutoScout24's links, like bmw, mercedes-benz or volkswagen. An unknown make is a 404.
+  llm_description: The make as in AutoScout24's links, like bmw, mercedes-benz or volkswagen. An unknown make is a 404.
+  form: llm
+- name: model
+  type: string
+  required: false
+  label:
+    en_US: The model as in AutoScout24's links, like 3-series or golf
+  human_description:
+    en_US: The model as in AutoScout24's links, like 3-series or golf.
+  llm_description: The model as in AutoScout24's links, like 3-series or golf.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Results page, 1 to 200
+  human_description:
+    en_US: Results page, 1 to 200. Defaults to 1.
+  llm_description: Results page, 1 to 200. Defaults to 1.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: Order of the results
+  human_description:
+    en_US: Order of the results. Defaults to standard.
+  llm_description: Order of the results. Defaults to standard.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Only cars in this market
+  human_description:
+    en_US: Only cars in this market. Leave out for all markets.
+  llm_description: Only cars in this market. Leave out for all markets.
+  form: llm
+- name: fuel
+  type: string
+  required: false
+  label:
+    en_US: Fuel type
+  human_description:
+    en_US: Fuel type.
+  llm_description: Fuel type.
+  form: llm
+- name: gear
+  type: string
+  required: false
+  label:
+    en_US: Gearbox
+  human_description:
+    en_US: Gearbox.
+  llm_description: Gearbox.
+  form: llm
+- name: min_price
+  type: string
+  required: false
+  label:
+    en_US: Lowest price in euros
+  human_description:
+    en_US: Lowest price in euros. A whole number from 0 to 100000000.
+  llm_description: Lowest price in euros. A whole number from 0 to 100000000.
+  form: llm
+- name: max_price
+  type: string
+  required: false
+  label:
+    en_US: Highest price in euros
+  human_description:
+    en_US: Highest price in euros. A whole number from 0 to 100000000.
+  llm_description: Highest price in euros. A whole number from 0 to 100000000.
+  form: llm
+- name: min_year
+  type: string
+  required: false
+  label:
+    en_US: Earliest first-registration year
+  human_description:
+    en_US: Earliest first-registration year. A whole number from 0 to 2100.
+  llm_description: Earliest first-registration year. A whole number from 0 to 2100.
+  form: llm
+- name: max_year
+  type: string
+  required: false
+  label:
+    en_US: Latest first-registration year
+  human_description:
+    en_US: Latest first-registration year. A whole number from 0 to 2100.
+  llm_description: Latest first-registration year. A whole number from 0 to 2100.
+  form: llm
+- name: max_mileage
+  type: string
+  required: false
+  label:
+    en_US: Highest mileage in km
+  human_description:
+    en_US: Highest mileage in km. A whole number from 0 to 10000000.
+  llm_description: Highest mileage in km. A whole number from 0 to 10000000.
+  form: llm
+extra:
+  python:
+    source: tools/autoscout24_search.py

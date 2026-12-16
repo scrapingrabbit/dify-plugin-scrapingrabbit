@@ -1,0 +1,22 @@
+identity:
+  name: cosmos_post
+  author: scrapingrabbit
+  label:
+    en_US: Cosmos Post
+description:
+  human:
+    en_US: 'One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them.'
+  llm: 'One Cosmos post: type, date, owner, caption or text, source link and author, images or video, and product or website details when it has them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Posts carry the owner''s username and, when Cosmos knows it, the original source link and author. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Cosmos post link like https://www.cosmos.so/e/<id>
+  human_description:
+    en_US: A Cosmos post link like https://www.cosmos.so/e/<id>.
+  llm_description: A Cosmos post link like https://www.cosmos.so/e/<id>.
+  form: llm
+extra:
+  python:
+    source: tools/cosmos_post.py

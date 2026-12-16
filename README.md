@@ -1,12 +1,14 @@
 # ScrapingRabbit plugin for Dify
 
-Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 65 tools in version 0.1.3 (the live API has more: 144):
+Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 144 tools in version 0.2.0:
 
 - **Video:** YouTube, TikTok and X transcripts, YouTube search, search suggestions, transcript languages, frames, dislikes, sponsor segments, comments and replies, tags, channels, channel videos, playlists, posts and search, community posts, hashtags, trending Shorts and banners.
 - **Social:** Instagram, TikTok and Snapchat profiles and highlights, username checks, TikTok engagement rate.
 - **Shopping and apps:** Amazon and Walmart product search and keyword ideas, Amazon best sellers and offers, Walmart product details and reviews, App Store search, app details and reviews.
 - **Search:** Google News, Google Maps businesses, places, reviews and photos, Google Trends, Google autocomplete.
 - **More Google:** Flights, Hotels, Patents, Scholar author profiles, Finance quotes, Ads Transparency, and Play Store search, apps and reviews.
+- **Music, video and social, newer sources:** Spotify, SoundCloud and Apple Music, Twitch, Rumble and Kwai, Pinterest, Bluesky, Telegram, Weibo, Cosmos, X profiles and posts, link-in-bio pages.
+- **Listings, finance and research:** Airbnb, Home Depot, AutoScout24, Idealista, OLX and Kleinanzeigen, Yahoo Finance quotes and charts, GitHub trending and contributions, research papers and authors.
 - **SEO and email:** domain authority, website traffic, domain age, email verification, and your credit balance.
 
 Each tool returns the API's JSON, both as text for the model and as a JSON output that workflows can read.
@@ -36,7 +38,7 @@ See [PRIVACY.md](PRIVACY.md). The plugin sends tool inputs and your key to api.s
 
 ## Develop
 
-The tool files (65 tools in version 0.1.3) are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
+The tool files (144 tools in version 0.2.0) are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
 
 ```bash
 pip install -r requirements.txt pyyaml pytest
