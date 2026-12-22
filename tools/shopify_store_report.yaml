@@ -1,0 +1,22 @@
+identity:
+  name: shopify_store_report
+  author: scrapingrabbit
+  label:
+    en_US: Shopify Store Report
+description:
+  human:
+    en_US: Everything in the store details, plus the technologies the store uses, its SimilarWeb traffic, a catalog summary (price range and median, share on sale, top product types and vendors) and an estimated monthly revenue range with the inputs behind it.
+  llm: 'Everything in the store details, plus the technologies the store uses, its SimilarWeb traffic, a catalog summary (price range and median, share on sale, top product types and vendors) and an estimated monthly revenue range with the inputs behind it. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The revenue range is a rough estimate (monthly visits x a 1-3% conversion rate x 1 to 1.5 times the median product price) and is marked low confidence. Parts the store would not give us this time are named in unavailable instead of failing the call. A site that is not a Shopify store is a 404, and a store that blocks us is a 502; neither is charged.'
+parameters:
+- name: store
+  type: string
+  required: true
+  label:
+    en_US: A Shopify store's domain like allbirds.com (a link to it wor
+  human_description:
+    en_US: A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused.
+  llm_description: A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused.
+  form: llm
+extra:
+  python:
+    source: tools/shopify_store_report.py

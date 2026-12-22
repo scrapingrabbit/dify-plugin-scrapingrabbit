@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images.'
-  llm: 'One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send id or url. An unknown item is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+  llm: 'One Home Depot product: title, brand, model, price, rating, reviews, UPC, store SKU, description, highlights, bullet points, categories, buyable and discontinued flags, and all images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send id or url. An unknown item is a 404.'
 parameters:
 - name: id
   type: string

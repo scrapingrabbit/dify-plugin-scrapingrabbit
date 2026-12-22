@@ -1,0 +1,49 @@
+identity:
+  name: yelp_reviews
+  author: scrapingrabbit
+  label:
+    en_US: Yelp Reviews
+description:
+  human:
+    en_US: Reviews of a Yelp business, 20 a page, with rating, text, date, language, reviewer stats and photos.
+  llm: 'Reviews of a Yelp business, 20 a page, with rating, text, date, language, reviewer stats and photos. Sort them or filter by a keyword. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A business with no reviews answers an empty list. Each page is one call, charged separately.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Yelp business link like https://www.yelp.com/biz/joes-pizz
+  human_description:
+    en_US: A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148).
+  llm_description: A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148).
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: Order of the reviews
+  human_description:
+    en_US: Order of the reviews. Defaults to relevance.
+  llm_description: Order of the reviews. Defaults to relevance.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Results page, 1 to 250
+  human_description:
+    en_US: Results page, 1 to 250. Defaults to 1.
+  llm_description: Results page, 1 to 250. Defaults to 1.
+  form: llm
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Only reviews that mention these words, up to 100 characters
+  human_description:
+    en_US: Only reviews that mention these words, up to 100 characters.
+  llm_description: Only reviews that mention these words, up to 100 characters.
+  form: llm
+extra:
+  python:
+    source: tools/yelp_reviews.py

@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links.
-  llm: 'Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). '
+  llm: 'Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).'
 parameters:
 - name: url
   type: string

@@ -1,0 +1,22 @@
+identity:
+  name: similarweb_similar_sites
+  author: scrapingrabbit
+  label:
+    en_US: Similar Sites
+description:
+  human:
+    en_US: 'Websites similar to a domain, competitors and online shops included: each with similarity score, monthly visits, rank, category and description.'
+  llm: 'Websites similar to a domain, competitors and online shops included: each with similarity score, monthly visits, rank, category and description. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A repeat call within 3 days may be served from our cache. A site SimilarWeb has no data for is a 404, which is not charged.'
+parameters:
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: A website's domain like nytimes.com (a link works too)
+  human_description:
+    en_US: A website's domain like nytimes.com (a link works too). IP addresses and ports are refused.
+  llm_description: A website's domain like nytimes.com (a link works too). IP addresses and ports are refused.
+  form: llm
+extra:
+  python:
+    source: tools/similarweb_similar_sites.py

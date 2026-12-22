@@ -1,0 +1,22 @@
+identity:
+  name: threads_profile
+  author: scrapingrabbit
+  label:
+    en_US: Threads Profile
+description:
+  human:
+    en_US: 'A public Threads profile: name, bio, bio links, follower count, verified and private flags, and profile picture.'
+  llm: 'A public Threads profile: name, bio, bio links, follower count, verified and private flags, and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown account is a 404.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: A Threads username like zuck (a leading @ is fine), or a thr
+  human_description:
+    en_US: A Threads username like zuck (a leading @ is fine), or a threads.com profile link.
+  llm_description: A Threads username like zuck (a leading @ is fine), or a threads.com profile link.
+  form: llm
+extra:
+  python:
+    source: tools/threads_profile.py

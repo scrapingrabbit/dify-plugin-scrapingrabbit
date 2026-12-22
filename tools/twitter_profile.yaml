@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids.'
-  llm: 'A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+  llm: 'A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404.'
 parameters:
 - name: username
   type: string

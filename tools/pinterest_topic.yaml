@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'A Pinterest idea topic: followers, breadcrumbs, refinements, related topics, trending searches and related boards.'
-  llm: 'A Pinterest idea topic: followers, breadcrumbs, refinements, related topics, trending searches and related boards. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+  llm: 'A Pinterest idea topic: followers, breadcrumbs, refinements, related topics, trending searches and related boards. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).'
 parameters:
 - name: url
   type: string

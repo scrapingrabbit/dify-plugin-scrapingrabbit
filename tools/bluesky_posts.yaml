@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: The newest posts and reposts of a Bluesky account, 50 per page, with text, counts, media and a cursor for older ones.
-  llm: 'The newest posts and reposts of a Bluesky account, 50 per page, with text, counts, media and a cursor for older ones. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+  llm: 'The newest posts and reposts of a Bluesky account, 50 per page, with text, counts, media and a cursor for older ones. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.'
 parameters:
 - name: handle
   type: string

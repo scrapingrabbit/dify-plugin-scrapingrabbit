@@ -1,0 +1,22 @@
+identity:
+  name: shopify_store
+  author: scrapingrabbit
+  label:
+    en_US: Shopify Store Details
+description:
+  human:
+    en_US: 'A Shopify store''s details: name, description, domains, shop id, location, currency, product and collection counts, countries it ships to, theme, detected apps, logo and contact details (emails, phones, address, social profiles).'
+  llm: 'A Shopify store''s details: name, description, domains, shop id, location, currency, product and collection counts, countries it ships to, theme, detected apps, logo and contact details (emails, phones, address, social profiles). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Parts the store would not give us this time are named in unavailable instead of failing the call. A site that is not a Shopify store is a 404, and a store that blocks us is a 502; neither is charged.'
+parameters:
+- name: store
+  type: string
+  required: true
+  label:
+    en_US: A Shopify store's domain like allbirds.com (a link to it wor
+  human_description:
+    en_US: A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused.
+  llm_description: A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused.
+  form: llm
+extra:
+  python:
+    source: tools/shopify_store.py

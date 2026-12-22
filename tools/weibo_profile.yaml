@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'A Weibo user''s public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link.'
-  llm: 'A Weibo user''s public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send uid or screen_name; uid wins when both are sent. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+  llm: 'A Weibo user''s public profile: name, bio, location, gender, follower, following and post counts, verification, avatar and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send uid or screen_name; uid wins when both are sent.'
 parameters:
 - name: uid
   type: string

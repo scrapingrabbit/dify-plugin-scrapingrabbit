@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region.'
-  llm: 'One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+  llm: 'One Weibo post: text, author, time, repost, comment and like counts, images, posting app and region. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).'
 parameters:
 - name: id
   type: string

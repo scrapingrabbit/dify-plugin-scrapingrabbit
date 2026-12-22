@@ -116,6 +116,13 @@ def test_tool_returns_text_and_json_and_sends_strings():
     assert json.loads(text) == data and data["query"] == {"category_id": "172282"}
 
 
+@pytest.mark.parametrize("name, path", [("forexfactory_calendar", "/v1/forexfactory/calendar"), ("investing_economic_calendar", "/v1/investing/economic-calendar")])
+def test_calendar_tools_send_the_parameter_named_from(name, path):
+    # `from` is a Python keyword: the SDK's argument is `from_`, but Dify passes the API's name.
+    run(name, {"from": "2026-12-01", "to": "2026-12-02"})
+    assert REQUESTS == [{"path": path, "query": {"from": ["2026-12-01"], "to": ["2026-12-02"]}, "key": "sr_live_test"}]
+
+
 def test_refusal_raises_with_code_and_not_charged_note():
     with pytest.raises(ValueError, match=r"UPSTREAM_NOT_FOUND: This video has no captions \(failed calls are not charged\)"):
         run("youtube_transcript", {"url": "nocaptions"})

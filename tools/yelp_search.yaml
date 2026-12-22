@@ -1,0 +1,40 @@
+identity:
+  name: yelp_search
+  author: scrapingrabbit
+  label:
+    en_US: Yelp Search
+description:
+  human:
+    en_US: 'Yelp businesses for a search and location: name, rating, review count, price range, categories, address, neighbourhoods and photo.'
+  llm: 'Yelp businesses for a search and location: name, rating, review count, price range, categories, address, neighbourhoods and photo. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of up to 25 businesses; there is no next page.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+- name: location
+  type: string
+  required: true
+  label:
+    en_US: A city, address or postcode, up to 100 characters
+  human_description:
+    en_US: A city, address or postcode, up to 100 characters.
+  llm_description: A city, address or postcode, up to 100 characters.
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: How many businesses, 1 to 25
+  human_description:
+    en_US: How many businesses, 1 to 25. Defaults to 25.
+  llm_description: How many businesses, 1 to 25. Defaults to 25.
+  form: llm
+extra:
+  python:
+    source: tools/yelp_search.py

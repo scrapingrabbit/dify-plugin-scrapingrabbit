@@ -1,0 +1,49 @@
+identity:
+  name: tiktok_ads_search
+  author: scrapingrabbit
+  label:
+    en_US: TikTok Ad Library Search
+description:
+  human:
+    en_US: Ads from TikTok's Ad Library matching a keyword or advertiser, newest shown first, 12 a page, with advertiser, caption, first and last shown dates, reach, videos and images.
+  llm: 'Ads from TikTok''s Ad Library matching a keyword or advertiser, newest shown first, 12 a page, with advertiser, caption, first and last shown dates, reach, videos and images. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Leave query out for every ad in the region. The first call in a while can take up to about a minute (it opens a new Ad Library session); later ones take about 3 seconds. TikTok''s Ad Library covers ads shown in the EU, EEA, UK, Switzerland, Turkey and Brazil only. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately.'
+parameters:
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+- name: region
+  type: string
+  required: false
+  label:
+    en_US: 'Ad Library region, a country code: AT, BE, BG, BR, CH, CY, C'
+  human_description:
+    en_US: 'Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR. Defaults to FR.'
+  llm_description: 'Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR. Defaults to FR.'
+  form: llm
+- name: days
+  type: string
+  required: false
+  label:
+    en_US: Ads shown in the last 1 to 365 days
+  human_description:
+    en_US: Ads shown in the last 1 to 365 days. Defaults to 30.
+  llm_description: Ads shown in the last 1 to 365 days. Defaults to 30.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor from the previous page
+  human_description:
+    en_US: The next_cursor from the previous page. It contains + and /, so URL-encode it.
+  llm_description: The next_cursor from the previous page. It contains + and /, so URL-encode it.
+  form: llm
+extra:
+  python:
+    source: tools/tiktok_ads_search.py

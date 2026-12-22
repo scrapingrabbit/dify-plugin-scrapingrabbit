@@ -1,0 +1,22 @@
+identity:
+  name: tiktok_profile_region
+  author: scrapingrabbit
+  label:
+    en_US: TikTok Profile Region
+description:
+  human:
+    en_US: The country a TikTok account posts from, read from its newest posts.
+  llm: 'The country a TikTok account posts from, read from its newest posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). TikTok publishes no account region: this is the country the newest post was created in (up to 3 posts are tried). region can be null. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: 'A TikTok username like khaby.lame (a leading @ is fine), or '
+  human_description:
+    en_US: A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link.
+  llm_description: A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link.
+  form: llm
+extra:
+  python:
+    source: tools/tiktok_profile_region.py
