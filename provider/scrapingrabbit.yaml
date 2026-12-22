@@ -4,7 +4,7 @@ identity:
   label:
     en_US: ScrapingRabbit
   description:
-    en_US: Public web data as JSON. Video transcripts, social profiles, Amazon, Walmart and App Store data, Google News, Maps and Trends, and SEO checks. Calls cost credits only when they return data.
+    en_US: Public web data as JSON. Video transcripts, social profiles, Amazon, Walmart and App Store data, Google News, Maps and Trends, and SEO checks. You pay only for successful calls.
   icon: icon.png
   tags:
   - search

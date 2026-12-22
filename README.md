@@ -24,7 +24,7 @@ Each tool returns the API's JSON, both as text for the model and as a JSON outpu
 - **Agent:** add the tools you need (for example YouTube Transcript and YouTube Comments) and ask "Summarise this video and what commenters think: <link>".
 - **Workflow:** add a tool node and map its input from a previous node; read fields from the node's `json` output.
 
-Calls cost credits only when they return data (see [scrapingrabbit.com/pricing](https://scrapingrabbit.com/pricing) for credits per call). When the API refuses a call (bad link, private profile, no captions), the tool reports the reason and says that failed calls are not charged. Text output is capped at 60,000 characters, with a note when it is cut.
+You pay only for successful calls. Failed calls are free, and so is a 404 (not found). A successful call with an empty result, such as a profile without posts, is charged like any other. See [scrapingrabbit.com/pricing](https://scrapingrabbit.com/pricing) for credits per call. When the API refuses a call (bad link, private profile, no captions), the tool reports the reason and says that failed calls are not charged. Text output is capped at 60,000 characters, with a note when it is cut.
 
 ## Privacy
 
