@@ -5,8 +5,8 @@ identity:
     en_US: TikTok Username Availability
 description:
   human:
-    en_US: See if a TikTok username is free, or who has it.
-  llm: 'See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.'
+    en_US: See if a visible TikTok account uses a name and who it is.
+  llm: 'See if a visible TikTok account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, banned, or used by an account that TikTok does not show to logged-out visitors. When TikTok shows no account and does not say why, the answer is a 404 with the code UPSTREAM_NOT_FOUND, not charged. It does not mean that the name is free.'
 parameters:
 - name: username
   type: string

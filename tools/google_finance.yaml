@@ -6,16 +6,16 @@ identity:
 description:
   human:
     en_US: 'A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs.'
-  llm: 'A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).'
+  llm: 'A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. In other languages, title and about.name are in English. title and about are null when the English names could not be read. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. If Google gives an average volume but no closes, its answer is incomplete: you get a 502 (UPSTREAM_ERROR), not charged.'
 parameters:
 - name: ticker
   type: string
   required: true
   label:
-    en_US: The ticker with its exchange, like AAPL:NASDAQ, an index lik
+    en_US: The ticker with its exchange, like MSFT:NASDAQ, an index lik
   human_description:
-    en_US: The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD.
-  llm_description: The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD.
+    en_US: The ticker with its exchange, like MSFT:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD.
+  llm_description: The ticker with its exchange, like MSFT:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD.
   form: llm
 - name: language
   type: string

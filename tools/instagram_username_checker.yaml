@@ -5,8 +5,8 @@ identity:
     en_US: Instagram Username Availability
 description:
   human:
-    en_US: See if an Instagram username is free, or who has it.
-  llm: 'See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.'
+    en_US: See if a visible Instagram account uses a name and who it is.
+  llm: 'See if a visible Instagram account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, deactivated, or used by an account that Instagram hides from logged-out visitors, such as an age-restricted one.'
 parameters:
 - name: username
   type: string

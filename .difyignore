@@ -7,3 +7,6 @@ scripts/
 .github/
 *.difypkg
 .git/
+requirements-dev.txt
+.gitignore
+.difyignore

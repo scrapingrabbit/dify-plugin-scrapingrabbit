@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: View the public stats, bio and link of a TikTok profile.
-  llm: 'View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.'
+  llm: 'View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. A private account shows its counts and bio, but not its videos. Follower and like totals are exact. TikTok rounds the larger counts on single videos (4.2M), so averages are approximate. Counts are a snapshot and can differ slightly from the app.'
 parameters:
 - name: username
   type: string

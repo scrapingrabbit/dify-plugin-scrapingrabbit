@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'Google''s organic web results only, from its lighter results page: position, title, link, domain and snippet.'
-  llm: 'Google''s organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.'
+  llm: 'Google''s organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, and /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.'
 parameters:
 - name: query
   type: string
@@ -21,10 +21,10 @@ parameters:
   type: string
   required: false
   label:
-    en_US: Results page, 1 to 10 (10 results per page)
+    en_US: Results page, 1 to 3 (10 results per page; Google shows no m
   human_description:
-    en_US: Results page, 1 to 10 (10 results per page). Defaults to 1.
-  llm_description: Results page, 1 to 10 (10 results per page). Defaults to 1.
+    en_US: Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1.
+  llm_description: Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1.
   form: llm
 - name: country
   type: string

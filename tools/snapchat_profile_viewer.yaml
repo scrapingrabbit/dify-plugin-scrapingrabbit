@@ -5,17 +5,17 @@ identity:
     en_US: Snapchat Profile
 description:
   human:
-    en_US: See a public Snapchat profile without an account.
-  llm: 'See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.'
+    en_US: See a public Snapchat account's bio, subscribers and Spotlight videos.
+  llm: 'See a public Snapchat account''s bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Stories and saved highlights are not included, and neither are private snaps, friends lists or Snap scores. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. In the API, hasMoreHighlights and hasMoreSpotlight say whether the account has any that the answer does not hold. true: it has some and the answer holds none of them. false: Snapchat says it has none. null: Snapchat does not say, which is usual for hasMoreSpotlight when the answer holds videos. A free lookup is kept for 6 hours, so its counts can be that old.'
 parameters:
 - name: username
   type: string
   required: true
   label:
-    en_US: Snapchat username
+    en_US: Snapchat username or profile link
   human_description:
-    en_US: Snapchat username. Enter a username, with or without the @.
-  llm_description: Snapchat username. Enter a username, with or without the @.
+    en_US: Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link.
+  llm_description: Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link.
   form: llm
 extra:
   python:

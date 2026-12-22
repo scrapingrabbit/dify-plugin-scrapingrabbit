@@ -5,8 +5,8 @@ identity:
     en_US: X (Twitter) Posts
 description:
   human:
-    en_US: 'An X account''s latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links.'
-  llm: 'An X account''s latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true).'
+    en_US: 'Posts by an X account: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links.'
+  llm: 'Posts by an X account: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). For many accounts X gives logged-out visitors older, well-known posts instead of the newest ones. Check each post''s date.'
 parameters:
 - name: username
   type: string
