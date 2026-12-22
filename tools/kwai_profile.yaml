@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts.'
-  llm: 'A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account still returns its profile, with private set to true. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+  llm: 'A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account still returns its profile, with private set to true.'
 parameters:
 - name: username
   type: string

@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post.'
-  llm: 'One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+  llm: 'One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them.'
 parameters:
 - name: url
   type: string

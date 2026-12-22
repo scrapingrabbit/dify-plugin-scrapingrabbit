@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price.'
-  llm: 'Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo keeps minute data only for recent days: interval 1m works with range 1d or 5d, and a longer range fails (502, not charged). For long ranges with a short interval Yahoo may return a coarser interval; the interval field in the answer says which. An unknown ticker is a 404. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+  llm: 'Price history for one ticker: open, high, low, close, adjusted close and volume per point, for a range and interval you choose, plus the name, currency, exchange and current price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo keeps minute data only for recent days: interval 1m works with range 1d or 5d, and a longer range fails (502, not charged). For long ranges with a short interval Yahoo may return a coarser interval; the interval field in the answer says which. An unknown ticker is a 404.'
 parameters:
 - name: symbol
   type: string

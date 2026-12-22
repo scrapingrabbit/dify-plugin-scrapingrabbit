@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'A channel''s scheduled streams: title, start and end, categories and whether each is cancelled.'
-  llm: 'A channel''s scheduled streams: title, start and end, categories and whether each is cancelled. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). has_schedule is false when the channel has no schedule. That answer is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+  llm: 'A channel''s scheduled streams: title, start and end, categories and whether each is cancelled. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). has_schedule is false when the channel has no schedule. That answer is still charged 10 credits.'
 parameters:
 - name: username
   type: string

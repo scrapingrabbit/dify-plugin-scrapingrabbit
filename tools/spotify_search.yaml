@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search Spotify for tracks, artists, albums, playlists, podcasts and episodes.
-  llm: 'Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+  llm: 'Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.'
 parameters:
 - name: query
   type: string

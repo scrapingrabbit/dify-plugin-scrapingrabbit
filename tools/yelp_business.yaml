@@ -1,0 +1,22 @@
+identity:
+  name: yelp_business
+  author: scrapingrabbit
+  label:
+    en_US: Yelp Business
+description:
+  human:
+    en_US: 'A Yelp business''s details: rating, review count, price range, categories, address, phone, website, open now and opening hours.'
+  llm: 'A Yelp business''s details: rating, review count, price range, categories, address, phone, website, open now and opening hours. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown business is a 404.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A Yelp business link like https://www.yelp.com/biz/joes-pizz
+  human_description:
+    en_US: A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148).
+  llm_description: A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148).
+  form: llm
+extra:
+  python:
+    source: tools/yelp_business.py

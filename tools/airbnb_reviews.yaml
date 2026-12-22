@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics.'
-  llm: 'Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Each page is one call, charged separately. Costs 10 credits per successful call. The time limit is 70 seconds. A call that fails (not found, blocked or upstream error) is not charged.'
+  llm: 'Reviews of one Airbnb listing, 50 a page: rating, text, language, date, reviewer (first name, avatar, time on Airbnb), host response and photos, plus the total and the review topics. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Each page is one call, charged separately.'
 parameters:
 - name: listing_id
   type: string

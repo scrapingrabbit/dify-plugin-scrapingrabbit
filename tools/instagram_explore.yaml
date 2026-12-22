@@ -1,0 +1,31 @@
+identity:
+  name: instagram_explore
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Explore
+description:
+  human:
+    en_US: 'The sections of Instagram''s logged-out explore page: trending keywords with post counts and a featured reel, celebrity profiles and browse categories.'
+  llm: 'The sections of Instagram''s logged-out explore page: trending keywords with post counts and a featured reel, celebrity profiles and browse categories. Without a section, each section''s first 12; with one, that section 12 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). What Instagram shows depends on where the visitor is; these come from our server''s location. Each page is one call, charged separately.'
+parameters:
+- name: section
+  type: string
+  required: false
+  label:
+    en_US: 'One section to page through: trending_now, entertainment, ce'
+  human_description:
+    en_US: 'One section to page through: trending_now, entertainment, celebrities, browse_categories, get_inspired, learn_something_new, shop_the_trends, trending_month.'
+  llm_description: 'One section to page through: trending_now, entertainment, celebrities, browse_categories, get_inspired, learn_something_new, shop_the_trends, trending_month.'
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: 'With section: the next_cursor from the previous page'
+  human_description:
+    en_US: 'With section: the next_cursor from the previous page.'
+  llm_description: 'With section: the next_cursor from the previous page.'
+  form: llm
+extra:
+  python:
+    source: tools/instagram_explore.py

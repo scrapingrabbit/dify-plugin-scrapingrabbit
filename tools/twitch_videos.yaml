@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: A channel's newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail.
-  llm: 'A channel''s newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Twitch gives no further pages: one call returns up to 100 of the newest videos. has_more says whether older ones exist. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+  llm: 'A channel''s newest past broadcasts, highlights and uploads with title, date, length, views, game and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Twitch gives no further pages: one call returns up to 100 of the newest videos. has_more says whether older ones exist. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.'
 parameters:
 - name: username
   type: string

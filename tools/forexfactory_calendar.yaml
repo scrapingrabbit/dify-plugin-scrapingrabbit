@@ -1,0 +1,67 @@
+identity:
+  name: forexfactory_calendar
+  author: scrapingrabbit
+  label:
+    en_US: Forex Factory Calendar
+description:
+  human:
+    en_US: 'Events from the Forex Factory calendar: date and time, currency and country, impact, actual, forecast and previous values (with revisions), how the actual compared with the forecast, and link.'
+  llm: 'Events from the Forex Factory calendar: date and time, currency and country, impact, actual, forecast and previous values (with revisions), how the actual compared with the forecast, and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). from and to are days, both included; the default is today and the next 6 days, and a range can span at most 31 days. All-day events (holidays) carry their market''s morning, so in UTC a New Zealand or Australian holiday falls on the day before its local date: ask with that market''s timezone for local dates. A range with no matching events answers an empty list.'
+parameters:
+- name: from
+  type: string
+  required: false
+  label:
+    en_US: First day as YYYY-MM-DD, in timezone
+  human_description:
+    en_US: First day as YYYY-MM-DD, in timezone. Defaults to today.
+  llm_description: First day as YYYY-MM-DD, in timezone. Defaults to today.
+  form: llm
+- name: to
+  type: string
+  required: false
+  label:
+    en_US: Last day as YYYY-MM-DD, in timezone
+  human_description:
+    en_US: Last day as YYYY-MM-DD, in timezone. Defaults to 6 days after from.
+  llm_description: Last day as YYYY-MM-DD, in timezone. Defaults to 6 days after from.
+  form: llm
+- name: currency
+  type: string
+  required: false
+  label:
+    en_US: 'Only these currencies, comma separated: AUD, CAD, CHF, CNY, '
+  human_description:
+    en_US: 'Only these currencies, comma separated: AUD, CAD, CHF, CNY, EUR, GBP, JPY, NZD, USD, ALL.'
+  llm_description: 'Only these currencies, comma separated: AUD, CAD, CHF, CNY, EUR, GBP, JPY, NZD, USD, ALL.'
+  form: llm
+- name: impact
+  type: string
+  required: false
+  label:
+    en_US: 'Only these impact levels, comma separated: high, medium, low'
+  human_description:
+    en_US: 'Only these impact levels, comma separated: high, medium, low, holiday.'
+  llm_description: 'Only these impact levels, comma separated: high, medium, low, holiday.'
+  form: llm
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Only events whose title contains this text, like cpi
+  human_description:
+    en_US: Only events whose title contains this text, like cpi.
+  llm_description: Only events whose title contains this text, like cpi.
+  form: llm
+- name: timezone
+  type: string
+  required: false
+  label:
+    en_US: An IANA time zone name like America/New_York
+  human_description:
+    en_US: An IANA time zone name like America/New_York. Days and times use it. Defaults to UTC.
+  llm_description: An IANA time zone name like America/New_York. Days and times use it. Defaults to UTC.
+  form: llm
+extra:
+  python:
+    source: tools/forexfactory_calendar.py

@@ -1,0 +1,49 @@
+identity:
+  name: tiktok_comments
+  author: scrapingrabbit
+  label:
+    en_US: TikTok Comments
+description:
+  human:
+    en_US: Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page.
+  llm: 'Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. For a photo post send video_id: its /photo/ link is refused. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately.'
+parameters:
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: A TikTok video link (tiktok.com/@user/video/<id>) or a short
+  human_description:
+    en_US: A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>).
+  llm_description: A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>).
+  form: llm
+- name: video_id
+  type: string
+  required: false
+  label:
+    en_US: 'Instead of url: the numeric video id'
+  human_description:
+    en_US: 'Instead of url: the numeric video id.'
+  llm_description: 'Instead of url: the numeric video id.'
+  form: llm
+- name: count
+  type: string
+  required: false
+  label:
+    en_US: Comments per page, 1 to 50
+  human_description:
+    en_US: Comments per page, 1 to 50. Defaults to 20.
+  llm_description: Comments per page, 1 to 50. Defaults to 20.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor from the previous page, 0 to 5000
+  human_description:
+    en_US: The next_cursor from the previous page, 0 to 5000. Defaults to 0.
+  llm_description: The next_cursor from the previous page, 0 to 5000. Defaults to 0.
+  form: llm
+extra:
+  python:
+    source: tools/tiktok_comments.py

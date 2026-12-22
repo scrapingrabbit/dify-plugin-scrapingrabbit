@@ -1,0 +1,49 @@
+identity:
+  name: vinted_seller_items
+  author: scrapingrabbit
+  label:
+    en_US: Vinted Seller Items
+description:
+  human:
+    en_US: The items a Vinted member has for sale on one country site, with the same fields as search, plus the total count and paging.
+  llm: 'The items a Vinted member has for sale on one country site, with the same fields as search, plus the total count and paging. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Items are listed per country site; a seller with no items on the asked site gets an empty list with a note naming their country. Each page is one call, charged separately. Prices are in the country site''s currency; total_price adds Vinted''s buyer protection fee. An unknown member id is a 404, which is not charged.'
+parameters:
+- name: seller
+  type: string
+  required: true
+  label:
+    en_US: A Vinted member id like 149089468, or a profile link like ht
+  human_description:
+    en_US: A Vinted member id like 149089468, or a profile link like https://www.vinted.fr/member/149089468-name.
+  llm_description: A Vinted member id like 149089468, or a profile link like https://www.vinted.fr/member/149089468-name.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: The country site to read from
+  human_description:
+    en_US: The country site to read from. Defaults to the profile link's site, or us for an id.
+  llm_description: The country site to read from. Defaults to the profile link's site, or us for an id.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Results page, 1 to 1000
+  human_description:
+    en_US: Results page, 1 to 1000. Defaults to 1.
+  llm_description: Results page, 1 to 1000. Defaults to 1.
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Items per page, 1 to 96
+  human_description:
+    en_US: Items per page, 1 to 96. Defaults to 48.
+  llm_description: Items per page, 1 to 96. Defaults to 48.
+  form: llm
+extra:
+  python:
+    source: tools/vinted_seller_items.py

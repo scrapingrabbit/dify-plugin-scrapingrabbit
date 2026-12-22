@@ -1,0 +1,49 @@
+identity:
+  name: tiktok_comment_replies
+  author: scrapingrabbit
+  label:
+    en_US: TikTok Comment Replies
+description:
+  human:
+    en_US: Replies to one TikTok comment with text, time, likes and author, up to 50 a page.
+  llm: 'Replies to one TikTok comment with text, time, likes and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
+parameters:
+- name: video_id
+  type: string
+  required: true
+  label:
+    en_US: The numeric video id
+  human_description:
+    en_US: The numeric video id.
+  llm_description: The numeric video id.
+  form: llm
+- name: comment_id
+  type: string
+  required: true
+  label:
+    en_US: The id of a comment from the comments endpoint
+  human_description:
+    en_US: The id of a comment from the comments endpoint.
+  llm_description: The id of a comment from the comments endpoint.
+  form: llm
+- name: count
+  type: string
+  required: false
+  label:
+    en_US: Comments per page, 1 to 50
+  human_description:
+    en_US: Comments per page, 1 to 50. Defaults to 20.
+  llm_description: Comments per page, 1 to 50. Defaults to 20.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor from the previous page, 0 to 5000
+  human_description:
+    en_US: The next_cursor from the previous page, 0 to 5000. Defaults to 0.
+  llm_description: The next_cursor from the previous page, 0 to 5000. Defaults to 0.
+  form: llm
+extra:
+  python:
+    source: tools/tiktok_comment_replies.py

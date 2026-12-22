@@ -1,0 +1,22 @@
+identity:
+  name: threads_post
+  author: scrapingrabbit
+  label:
+    en_US: Threads Post
+description:
+  human:
+    en_US: One Threads post with its text, time, counts, images, videos and link, plus the first page of replies.
+  llm: 'One Threads post with its text, time, counts, images, videos and link, plus the first page of replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page of replies; has_more_replies says whether there are more. A deleted or unknown post is a 404.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: 'A Threads post link: https://www.threads.com/@<user>/post/<c'
+  human_description:
+    en_US: 'A Threads post link: https://www.threads.com/@<user>/post/<code> (threads.net works too).'
+  llm_description: 'A Threads post link: https://www.threads.com/@<user>/post/<code> (threads.net works too).'
+  form: llm
+extra:
+  python:
+    source: tools/threads_post.py

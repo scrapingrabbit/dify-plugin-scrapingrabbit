@@ -1,0 +1,67 @@
+identity:
+  name: investing_economic_calendar
+  author: scrapingrabbit
+  label:
+    en_US: Investing.com Economic Calendar
+description:
+  human:
+    en_US: 'Economic events from Investing.com''s calendar: time, country and currency, event and category, importance, reference period, actual, forecast and previous values (with revisions), how the actual compared with the forecast, source and link.'
+  llm: 'Economic events from Investing.com''s calendar: time, country and currency, event and category, importance, reference period, actual, forecast and previous values (with revisions), how the actual compared with the forecast, source and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). from and to are days, both included; the default is today and the next 6 days, and a range can span at most 31 days. Events come in time order; next_cursor is null on the last page. Each page is one call, charged separately. A range with no matching events answers an empty list.'
+parameters:
+- name: from
+  type: string
+  required: false
+  label:
+    en_US: First day (UTC) as YYYY-MM-DD
+  human_description:
+    en_US: First day (UTC) as YYYY-MM-DD. Defaults to today.
+  llm_description: First day (UTC) as YYYY-MM-DD. Defaults to today.
+  form: llm
+- name: to
+  type: string
+  required: false
+  label:
+    en_US: Last day (UTC) as YYYY-MM-DD
+  human_description:
+    en_US: Last day (UTC) as YYYY-MM-DD. Defaults to 6 days after from.
+  llm_description: Last day (UTC) as YYYY-MM-DD. Defaults to 6 days after from.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Countries as two-letter codes, comma separated, like US,GB
+  human_description:
+    en_US: Countries as two-letter codes, comma separated, like US,GB. EU, G7 and G20 work too.
+  llm_description: Countries as two-letter codes, comma separated, like US,GB. EU, G7 and G20 work too.
+  form: llm
+- name: importance
+  type: string
+  required: false
+  label:
+    en_US: 'Only these importance levels, comma separated: low, medium, '
+  human_description:
+    en_US: 'Only these importance levels, comma separated: low, medium, high.'
+  llm_description: 'Only these importance levels, comma separated: low, medium, high.'
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Events per page, 1 to 500
+  human_description:
+    en_US: Events per page, 1 to 500. Defaults to 100.
+  llm_description: Events per page, 1 to 500. Defaults to 100.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor of the previous page, for the next page
+  human_description:
+    en_US: The next_cursor of the previous page, for the next page.
+  llm_description: The next_cursor of the previous page, for the next page.
+  form: llm
+extra:
+  python:
+    source: tools/investing_economic_calendar.py

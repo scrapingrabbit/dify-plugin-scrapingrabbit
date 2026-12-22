@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: A public channel's newest posts, 20 per page, with text, date, views, media and link preview.
-  llm: 'A public channel''s newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like "2.49M"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. Costs 10 credits per successful call. The time limit is 30 seconds. A call that fails (not found, rate limited or upstream error) is not charged.'
+  llm: 'A public channel''s newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like "2.49M"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.'
 parameters:
 - name: channel
   type: string
