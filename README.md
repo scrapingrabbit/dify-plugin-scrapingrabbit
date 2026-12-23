@@ -1,6 +1,6 @@
 # ScrapingRabbit plugin for Dify
 
-Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 194 tools in version 0.4.0:
+Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 194 tools in version 0.4.1:
 
 - **Video:** YouTube, TikTok and X transcripts, YouTube search, search suggestions, transcript languages, frames, dislikes, sponsor segments, comments and replies, tags, channels, channel videos, playlists, posts and search, community posts, hashtags, trending Shorts and banners.
 - **Social:** Instagram, TikTok and Snapchat profiles and highlights, Instagram posts, reels, comments, hashtags and places, Facebook pages, video transcripts and Marketplace, LinkedIn profiles, companies, jobs and posts, username checks, TikTok and Instagram engagement rates.
@@ -16,9 +16,11 @@ Each tool returns the API's JSON, both as text for the model and as a JSON outpu
 
 ## Setup
 
-1. Install the plugin: from the Dify Marketplace once it is listed, or from this repo's [releases](https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit/releases) (Plugins > Install from local package file).
+1. Install the plugin: from the Dify Marketplace if you find it there, or from this repo's [releases](https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit/releases) (Plugins > Install from local package file).
 2. Get an API key at [scrapingrabbit.com/login](https://scrapingrabbit.com/login). New accounts get 1,000 free credits, no card needed.
 3. In Dify, open Tools > ScrapingRabbit > Authorize and paste the key. Dify checks it with a free call.
+
+**Connection:** when it runs, the plugin needs outgoing HTTPS to `api.scrapingrabbit.com` only. Slow calls can take about 70 seconds.
 
 ## Use
 
@@ -39,7 +41,7 @@ See [PRIVACY.md](PRIVACY.md). The plugin sends tool inputs and your key to api.s
 
 ## Develop
 
-The tool files (194 tools in version 0.4.0) are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
+The tool files (194 tools in version 0.4.1) are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
 
 ```bash
 pip install -r requirements-dev.txt   # pins the SDK version the tool files come from

@@ -21,6 +21,7 @@ from dify_plugin.core.utils.class_loader import load_single_subclass_from_source
 from dify_plugin.entities.tool import ToolConfiguration  # noqa: E402
 from dify_plugin.errors.tool import ToolProviderCredentialValidationError  # noqa: E402
 from scrapingrabbit import ENDPOINTS, ScrapingRabbit  # noqa: E402
+from scrapingrabbit.client import DEFAULT_BASE_URL  # noqa: E402
 
 import sr_runtime  # noqa: E402
 
@@ -170,3 +171,13 @@ def test_tags_follow_the_marketplace_policy():
     for tags in (manifest_tags, provider_tags):
         assert 1 <= len(tags) <= 3 and set(tags) <= MARKETPLACE_TAGS and not {"utilities", "productivity"} & set(tags)
     assert manifest_tags == provider_tags
+
+
+def test_manifest_has_what_the_marketplace_requires():
+    # The Marketplace's pre-check refuses a package without repo or contact. The domain is shown on the plugin's page.
+    manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text())
+    assert manifest["repo"] == "https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit"
+    assert manifest["contact"] == "hello@scrapingrabbit.com"
+    assert manifest["network"]["domains"] == [urlparse(DEFAULT_BASE_URL).hostname]
+    assert (ROOT / manifest["privacy"]).is_file()
+    assert manifest["version"] == manifest["meta"]["version"]
