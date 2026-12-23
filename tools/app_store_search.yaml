@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Search the App Store and compare apps by rating and price.
-  llm: 'Search the App Store and compare apps by rating and price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store''s own and changes over time.'
+  llm: 'Search the App Store and compare apps by rating and price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One call returns up to 50 apps (num), and there is no next page. The order is the store''s own and changes over time.'
 parameters:
 - name: query
   type: string
@@ -16,6 +16,24 @@ parameters:
   human_description:
     en_US: App name or topic. Type an app name or what the app does.
   llm_description: App name or topic. Type an app name or what the app does.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code of the App Store to read, for exampl
+  human_description:
+    en_US: Two-letter country code of the App Store to read, for example gb. Defaults to us.
+  llm_description: Two-letter country code of the App Store to read, for example gb. Defaults to us.
+  form: llm
+- name: num
+  type: string
+  required: false
+  label:
+    en_US: How many apps to return, 1 to 50
+  human_description:
+    en_US: How many apps to return, 1 to 50. Defaults to 10. The store can have fewer.
+  llm_description: How many apps to return, 1 to 50. Defaults to 10. The store can have fewer.
   form: llm
 extra:
   python:

@@ -1,0 +1,22 @@
+identity:
+  name: instagram_profile_by_id
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Profile by ID
+description:
+  human:
+    en_US: 'A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, and highlight count.'
+  llm: 'A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, and highlight count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint''s, so a username can be read from an id. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.'
+parameters:
+- name: id
+  type: string
+  required: true
+  label:
+    en_US: A numeric Instagram user id like 13460080 (the id field on o
+  human_description:
+    en_US: A numeric Instagram user id like 13460080 (the id field on other Instagram answers).
+  llm_description: A numeric Instagram user id like 13460080 (the id field on other Instagram answers).
+  form: llm
+extra:
+  python:
+    source: tools/instagram_profile_by_id.py

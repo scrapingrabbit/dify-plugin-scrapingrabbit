@@ -1,0 +1,22 @@
+identity:
+  name: linkedin_profile
+  author: scrapingrabbit
+  label:
+    en_US: LinkedIn Profile
+description:
+  human:
+    en_US: 'A public LinkedIn profile: name, headline, about, location, followers, current and past roles, education, awards, languages, recent posts and articles.'
+  llm: 'A public LinkedIn profile: name, headline, about, location, followers, current and past roles, education, awards, languages, recent posts and articles. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only what LinkedIn shows logged-out visitors. An unknown profile is a 404. On many profiles LinkedIn hides job titles, employers and schools from logged-out visitors. Hidden job titles, awards and languages are left out. A hidden employer, school or membership has name: null when its years or link are shown, and is left out otherwise. headline, location and about are null when LinkedIn hides them, and missing when the profile has none. about is plain text. imageUrl is null when the profile or article has only LinkedIn''s grey placeholder. Fetched through residential proxies on our side.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A LinkedIn profile link like https://www.linkedin.com/in/wil
+  human_description:
+    en_US: A LinkedIn profile link like https://www.linkedin.com/in/williamhgates, or just its slug (williamhgates).
+  llm_description: A LinkedIn profile link like https://www.linkedin.com/in/williamhgates, or just its slug (williamhgates).
+  form: llm
+extra:
+  python:
+    source: tools/linkedin_profile.py

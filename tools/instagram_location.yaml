@@ -1,0 +1,22 @@
+identity:
+  name: instagram_location
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Location
+description:
+  human:
+    en_US: 'A place on Instagram by its location id: name, category, post count, coordinates, address and about 15 top posts.'
+  llm: 'A place on Instagram by its location id: name, category, post count, coordinates, address and about 15 top posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top posts only; there is no next page. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.'
+parameters:
+- name: location_id
+  type: string
+  required: true
+  label:
+    en_US: An Instagram location id like 212988663, or its instagram.co
+  human_description:
+    en_US: An Instagram location id like 212988663, or its instagram.com/explore/locations/<id>/ link.
+  llm_description: An Instagram location id like 212988663, or its instagram.com/explore/locations/<id>/ link.
+  form: llm
+extra:
+  python:
+    source: tools/instagram_location.py

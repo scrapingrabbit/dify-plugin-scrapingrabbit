@@ -1,0 +1,49 @@
+identity:
+  name: linkedin_search_posts
+  author: scrapingrabbit
+  label:
+    en_US: LinkedIn Post Search
+description:
+  human:
+    en_US: 'Public LinkedIn posts for a keyword, up to 10 a page: link, author with profile link and photo, text, shared title, publish date, likes, comment count and images.'
+  llm: 'Public LinkedIn posts for a keyword, up to 10 a page: link, author with profile link and photo, text, shared title, publish date, likes, comment count and images. Costs 40 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). LinkedIn''s own search needs a login, so the posts are found through a search engine: usually 0 to 20 per keyword over the two pages. A keyword with no posts is a normal answer with an empty list and is charged. A post that cannot be read in time is left out of the page. author.image is null when the author has no photo. With a date filter, posts published outside the window (or with no date) are dropped, so a page can hold fewer than limit. Each post page is fetched through residential proxies on our side, which is why this costs more than the other LinkedIn endpoints. Each page is one call, charged separately.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+- name: date
+  type: string
+  required: false
+  label:
+    en_US: 'Only posts published in this window: past-day, past-week, pa'
+  human_description:
+    en_US: 'Only posts published in this window: past-day, past-week, past-month or past-year.'
+  llm_description: 'Only posts published in this window: past-day, past-week, past-month or past-year.'
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Page 1 or 2 (there is no page 3)
+  human_description:
+    en_US: Page 1 or 2 (there is no page 3). Defaults to 1.
+  llm_description: Page 1 or 2 (there is no page 3). Defaults to 1.
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: Posts per page, 1 to 10
+  human_description:
+    en_US: Posts per page, 1 to 10. Defaults to 10.
+  llm_description: Posts per page, 1 to 10. Defaults to 10.
+  form: llm
+extra:
+  python:
+    source: tools/linkedin_search_posts.py

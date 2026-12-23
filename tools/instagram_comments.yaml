@@ -1,0 +1,31 @@
+identity:
+  name: instagram_comments
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Comments
+description:
+  human:
+    en_US: The newest comments on a public post or reel (about a dozen) with text, time and author, plus the total comment count.
+  llm: 'The newest comments on a public post or reel (about a dozen) with text, time and author, plus the total comment count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or shortcode. Only the first page: Instagram gives logged-out visitors no next page. total_comments says how many there are. likes, replies and comments_disabled are null when Instagram does not send them. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.'
+parameters:
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: 'An Instagram post or reel link: https://www.instagram.com/p/'
+  human_description:
+    en_US: 'An Instagram post or reel link: https://www.instagram.com/p/<code>/ (/reel/ and /tv/ work too).'
+  llm_description: 'An Instagram post or reel link: https://www.instagram.com/p/<code>/ (/reel/ and /tv/ work too).'
+  form: llm
+- name: shortcode
+  type: string
+  required: false
+  label:
+    en_US: 'Instead of url: the post''s code, the part after /p/ or /reel'
+  human_description:
+    en_US: 'Instead of url: the post''s code, the part after /p/ or /reel/.'
+  llm_description: 'Instead of url: the post''s code, the part after /p/ or /reel/.'
+  form: llm
+extra:
+  python:
+    source: tools/instagram_comments.py

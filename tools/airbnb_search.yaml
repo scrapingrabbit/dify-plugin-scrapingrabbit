@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: 'Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages.'
-  llm: 'Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.'
+  llm: 'Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side.'
 parameters:
 - name: location
   type: string

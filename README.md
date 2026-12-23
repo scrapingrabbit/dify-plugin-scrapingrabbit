@@ -1,9 +1,10 @@
 # ScrapingRabbit plugin for Dify
 
-Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 173 tools in version 0.3.1:
+Public web data for [Dify](https://dify.ai) agents and workflows, from the [ScrapingRabbit](https://scrapingrabbit.com) API. It has 194 tools in version 0.4.0:
 
 - **Video:** YouTube, TikTok and X transcripts, YouTube search, search suggestions, transcript languages, frames, dislikes, sponsor segments, comments and replies, tags, channels, channel videos, playlists, posts and search, community posts, hashtags, trending Shorts and banners.
-- **Social:** Instagram, TikTok and Snapchat profiles and highlights, username checks, TikTok engagement rate.
+- **Social:** Instagram, TikTok and Snapchat profiles and highlights, Instagram posts, reels, comments, hashtags and places, Facebook pages, video transcripts and Marketplace, LinkedIn profiles, companies, jobs and posts, username checks, TikTok and Instagram engagement rates.
+- **Ads:** the Facebook and LinkedIn ad libraries.
 - **Shopping and apps:** Amazon and Walmart product search and keyword ideas, Amazon best sellers and offers, Walmart product details and reviews, App Store search, app details and reviews.
 - **Search:** Google News, Google Maps businesses, places, reviews and photos, Google Trends, Google autocomplete.
 - **More Google:** Flights, Hotels, Patents, Scholar author profiles, Finance quotes, Ads Transparency, and Play Store search, apps and reviews.
@@ -38,7 +39,7 @@ See [PRIVACY.md](PRIVACY.md). The plugin sends tool inputs and your key to api.s
 
 ## Develop
 
-The tool files (173 tools in version 0.3.1) are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
+The tool files (194 tools in version 0.4.0) are generated from the [`scrapingrabbit`](https://pypi.org/project/scrapingrabbit/) SDK's endpoint list:
 
 ```bash
 pip install -r requirements-dev.txt   # pins the SDK version the tool files come from

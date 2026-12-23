@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: Read what users say about any app on the App Store.
-  llm: 'Read what users say about any app on the App Store. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.'
+  llm: 'Read what users say about any app on the App Store. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each country''s store has its own reviews, so one call reads one country. Reviews are as the store shows them. We do not edit them.'
 parameters:
 - name: product_id
   type: string
@@ -16,6 +16,33 @@ parameters:
   human_description:
     en_US: App Store link or app id. Paste an App Store link, or the number after 'id' in it.
   llm_description: App Store link or app id. Paste an App Store link, or the number after 'id' in it.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter country code of the App Store to read, for exampl
+  human_description:
+    en_US: Two-letter country code of the App Store to read, for example gb. Defaults to us.
+  llm_description: Two-letter country code of the App Store to read, for example gb. Defaults to us.
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: 'Order of the reviews: mosthelpful, mostrecent (newest first)'
+  human_description:
+    en_US: 'Order of the reviews: mosthelpful, mostrecent (newest first) or mostcritical (lowest ratings). Defaults to mosthelpful.'
+  llm_description: 'Order of the reviews: mosthelpful, mostrecent (newest first) or mostcritical (lowest ratings). Defaults to mosthelpful.'
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Page of reviews, 0 to 50, 10 reviews each
+  human_description:
+    en_US: Page of reviews, 0 to 50, 10 reviews each. Defaults to 0. While has_more is true, send next_page from the last answer, up to 50. Each page is one call, charged separately.
+  llm_description: Page of reviews, 0 to 50, 10 reviews each. Defaults to 0. While has_more is true, send next_page from the last answer, up to 50. Each page is one call, charged separately.
   form: llm
 extra:
   python:

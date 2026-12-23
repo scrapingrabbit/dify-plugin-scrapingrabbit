@@ -5,8 +5,9 @@ identity:
     en_US: Snapchat Profile
 description:
   human:
-    en_US: See a public Snapchat account's bio, subscribers and Spotlight videos.
-  llm: 'See a public Snapchat account''s bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Stories and saved highlights are not included, and neither are private snaps, friends lists or Snap scores. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. In the API, hasMoreHighlights and hasMoreSpotlight say whether the account has any that the answer does not hold. true: it has some and the answer holds none of them. false: Snapchat says it has none. null: Snapchat does not say, which is usual for hasMoreSpotlight when the answer holds videos. A free lookup is kept for 6 hours, so its counts can be that old.'
+    en_US: See a public Snapchat account's bio, story, highlights and Spotlight videos.
+  llm: 'See a public Snapchat account''s bio, story, highlights and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Private snaps, friends lists and Snap scores are not included. In the API, story and highlights are an empty list when Snapchat shows none, and null when they could not be read, so check for null first. If include names only story, highlights or both, and none of them could be read, you get a 502 that is not charged. In the API, only the newest snap of a story has postedAt, and a story can hold fewer snaps than Snapchat counts. A highlight''s snapCount is null when Snapchat lists it without any snaps, or when not all of them could be read. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. In the API, hasMoreHighlights
+    and hasMoreSpotlight say whether the account has any that the answer does not hold. true: it has some and the answer holds none of them. false: Snapchat says it has none. null: Snapchat does not say, which is usual when the answer holds some. We have not seen Snapchat send more than 32 highlights.'
 parameters:
 - name: username
   type: string
@@ -16,6 +17,15 @@ parameters:
   human_description:
     en_US: Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link.
   llm_description: Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link.
+  form: llm
+- name: include
+  type: string
+  required: false
+  label:
+    en_US: 'The sections to return, as a comma list without spaces: stor'
+  human_description:
+    en_US: 'The sections to return, as a comma list without spaces: story, highlights, spotlight. Left out, you get all three, with a title, cover and snapCount for each highlight. Name highlights to also get the snaps inside them (a big account can have over 1,000, about 300 KB). A section you do not name is an empty list.'
+  llm_description: 'The sections to return, as a comma list without spaces: story, highlights, spotlight. Left out, you get all three, with a title, cover and snapCount for each highlight. Name highlights to also get the snaps inside them (a big account can have over 1,000, about 300 KB). A section you do not name is an empty list.'
   form: llm
 extra:
   python:

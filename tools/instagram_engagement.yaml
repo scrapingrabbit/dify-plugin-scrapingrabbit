@@ -1,0 +1,31 @@
+identity:
+  name: instagram_engagement
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Engagement Rate
+description:
+  human:
+    en_US: A public account's engagement rate over its recent reels (pinned ones left out), with average plays, likes and comments, and the reels measured.
+  llm: 'A public account''s engagement rate over its recent reels (pinned ones left out), with average plays, likes and comments, and the reels measured. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer states its formula. Reels with hidden likes are left out of the like-based figures. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: 'An Instagram username like natgeo (a leading @ is fine), or '
+  human_description:
+    en_US: An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link.
+  llm_description: An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link.
+  form: llm
+- name: reels
+  type: string
+  required: false
+  label:
+    en_US: How many recent reels to measure, 3 to 24
+  human_description:
+    en_US: How many recent reels to measure, 3 to 24. Defaults to 12.
+  llm_description: How many recent reels to measure, 3 to 24. Defaults to 12.
+  form: llm
+extra:
+  python:
+    source: tools/instagram_engagement.py

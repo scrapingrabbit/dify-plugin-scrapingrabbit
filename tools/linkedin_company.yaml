@@ -1,0 +1,22 @@
+identity:
+  name: linkedin_company
+  author: scrapingrabbit
+  label:
+    en_US: LinkedIn Company
+description:
+  human:
+    en_US: 'A public LinkedIn company page: industry, description, website, size, employee and follower counts, headquarters, specialties, locations, recent posts and similar pages.'
+  llm: 'A public LinkedIn company page: industry, description, website, size, employee and follower counts, headquarters, specialties, locations, recent posts and similar pages. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only what LinkedIn shows logged-out visitors. An unknown company is a 404. logoUrl (also on similarPages and affiliatedPages) and the imageUrl of featuredEmployees are null when LinkedIn has only its grey placeholder. Fetched through residential proxies on our side.'
+parameters:
+- name: company
+  type: string
+  required: true
+  label:
+    en_US: A LinkedIn company page name like microsoft, or a linkedin.c
+  human_description:
+    en_US: A LinkedIn company page name like microsoft, or a linkedin.com/company/<name> or /showcase/<name> link.
+  llm_description: A LinkedIn company page name like microsoft, or a linkedin.com/company/<name> or /showcase/<name> link.
+  form: llm
+extra:
+  python:
+    source: tools/linkedin_company.py

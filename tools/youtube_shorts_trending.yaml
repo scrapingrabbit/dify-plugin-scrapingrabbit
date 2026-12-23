@@ -12,10 +12,10 @@ parameters:
   type: string
   required: false
   label:
-    en_US: Shorts to return, 1 to 24
+    en_US: Shorts to return at most, 1 to 24
   human_description:
-    en_US: Shorts to return, 1 to 24. Defaults to 24.
-  llm_description: Shorts to return, 1 to 24. Defaults to 24.
+    en_US: Shorts to return at most, 1 to 24. Defaults to 24.
+  llm_description: Shorts to return at most, 1 to 24. Defaults to 24.
   form: llm
 - name: continuation
   type: string

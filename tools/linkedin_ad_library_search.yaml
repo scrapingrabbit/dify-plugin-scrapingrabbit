@@ -1,0 +1,76 @@
+identity:
+  name: linkedin_ad_library_search
+  author: scrapingrabbit
+  label:
+    en_US: LinkedIn Ad Library Search
+description:
+  human:
+    en_US: Ads from LinkedIn's Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images.
+  llm: 'Ads from LinkedIn''s Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send keyword, company or both. Each page is one call, charged separately.'
+parameters:
+- name: keyword
+  type: string
+  required: false
+  label:
+    en_US: Words in the ad, up to 500 characters
+  human_description:
+    en_US: Words in the ad, up to 500 characters.
+  llm_description: Words in the ad, up to 500 characters.
+  form: llm
+- name: company
+  type: string
+  required: false
+  label:
+    en_US: The advertiser's name, up to 500 characters
+  human_description:
+    en_US: The advertiser's name, up to 500 characters.
+  llm_description: The advertiser's name, up to 500 characters.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: 'Up to 20 comma-separated two-letter country codes where the '
+  human_description:
+    en_US: Up to 20 comma-separated two-letter country codes where the ads ran, or ALL.
+  llm_description: Up to 20 comma-separated two-letter country codes where the ads ran, or ALL.
+  form: llm
+- name: date_option
+  type: string
+  required: false
+  label:
+    en_US: Ads shown in this period
+  human_description:
+    en_US: Ads shown in this period. Or send start_date and end_date instead.
+  llm_description: Ads shown in this period. Or send start_date and end_date instead.
+  form: llm
+- name: start_date
+  type: string
+  required: false
+  label:
+    en_US: 'With end_date: ads shown from this day, like 2026-11-01'
+  human_description:
+    en_US: 'With end_date: ads shown from this day, like 2026-11-01.'
+  llm_description: 'With end_date: ads shown from this day, like 2026-11-01.'
+  form: llm
+- name: end_date
+  type: string
+  required: false
+  label:
+    en_US: 'With start_date: ads shown up to this day, like 2026-11-15'
+  human_description:
+    en_US: 'With start_date: ads shown up to this day, like 2026-11-15.'
+  llm_description: 'With start_date: ads shown up to this day, like 2026-11-15.'
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor from the previous page
+  human_description:
+    en_US: 'The next_cursor from the previous page. It contains #, so URL-encode it.'
+  llm_description: 'The next_cursor from the previous page. It contains #, so URL-encode it.'
+  form: llm
+extra:
+  python:
+    source: tools/linkedin_ad_library_search.py

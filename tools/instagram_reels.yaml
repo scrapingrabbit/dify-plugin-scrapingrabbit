@@ -1,0 +1,31 @@
+identity:
+  name: instagram_reels
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Reels
+description:
+  human:
+    en_US: A public account's reels, 12 a page, with plays, likes, comments and pinned flag.
+  llm: 'A public account''s reels, 12 a page, with plays, likes, comments and pinned flag. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: 'An Instagram username like natgeo (a leading @ is fine), or '
+  human_description:
+    en_US: An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link.
+  llm_description: An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link.
+  form: llm
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: The next_cursor from the previous page
+  human_description:
+    en_US: The next_cursor from the previous page.
+  llm_description: The next_cursor from the previous page.
+  form: llm
+extra:
+  python:
+    source: tools/instagram_reels.py

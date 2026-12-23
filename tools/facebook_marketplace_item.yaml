@@ -1,0 +1,22 @@
+identity:
+  name: facebook_marketplace_item
+  author: scrapingrabbit
+  label:
+    en_US: Facebook Marketplace Listing
+description:
+  human:
+    en_US: 'One Facebook Marketplace listing: title, price, description, condition, location with coordinates, listing time, status, photos and seller name.'
+  llm: 'One Facebook Marketplace listing: title, price, description, condition, location with coordinates, listing time, status, photos and seller name. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A removed or unknown listing is a 404. Fetched through residential proxies on our side.'
+parameters:
+- name: id
+  type: string
+  required: true
+  label:
+    en_US: A Marketplace listing id like 1392062299542603, or its https
+  human_description:
+    en_US: A Marketplace listing id like 1392062299542603, or its https://www.facebook.com/marketplace/item/<id>/ link.
+  llm_description: A Marketplace listing id like 1392062299542603, or its https://www.facebook.com/marketplace/item/<id>/ link.
+  form: llm
+extra:
+  python:
+    source: tools/facebook_marketplace_item.py

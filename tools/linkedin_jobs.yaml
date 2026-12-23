@@ -1,0 +1,103 @@
+identity:
+  name: linkedin_jobs
+  author: scrapingrabbit
+  label:
+    en_US: LinkedIn Jobs Search
+description:
+  human:
+    en_US: LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link.
+  llm: 'LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.'
+parameters:
+- name: keywords
+  type: string
+  required: false
+  label:
+    en_US: Job title, skill or company words, up to 200 characters
+  human_description:
+    en_US: Job title, skill or company words, up to 200 characters.
+  llm_description: Job title, skill or company words, up to 200 characters.
+  form: llm
+- name: location
+  type: string
+  required: false
+  label:
+    en_US: A place like United States or Berlin, up to 100 characters
+  human_description:
+    en_US: A place like United States or Berlin, up to 100 characters.
+  llm_description: A place like United States or Berlin, up to 100 characters.
+  form: llm
+- name: geo_id
+  type: string
+  required: false
+  label:
+    en_US: LinkedIn's numeric location id
+  human_description:
+    en_US: LinkedIn's numeric location id.
+  llm_description: LinkedIn's numeric location id.
+  form: llm
+- name: company_id
+  type: string
+  required: false
+  label:
+    en_US: Up to 10 comma-separated LinkedIn company ids (the id on /li
+  human_description:
+    en_US: Up to 10 comma-separated LinkedIn company ids (the id on /linkedin/company).
+  llm_description: Up to 10 comma-separated LinkedIn company ids (the id on /linkedin/company).
+  form: llm
+- name: time_posted
+  type: string
+  required: false
+  label:
+    en_US: Only jobs posted in the last day, week or month
+  human_description:
+    en_US: Only jobs posted in the last day, week or month.
+  llm_description: Only jobs posted in the last day, week or month.
+  form: llm
+- name: job_type
+  type: string
+  required: false
+  label:
+    en_US: 'Comma-separated: full_time, part_time, contract, temporary, '
+  human_description:
+    en_US: 'Comma-separated: full_time, part_time, contract, temporary, internship, volunteer, other.'
+  llm_description: 'Comma-separated: full_time, part_time, contract, temporary, internship, volunteer, other.'
+  form: llm
+- name: experience
+  type: string
+  required: false
+  label:
+    en_US: 'Comma-separated: internship, entry, associate, mid_senior, d'
+  human_description:
+    en_US: 'Comma-separated: internship, entry, associate, mid_senior, director, executive.'
+  llm_description: 'Comma-separated: internship, entry, associate, mid_senior, director, executive.'
+  form: llm
+- name: workplace
+  type: string
+  required: false
+  label:
+    en_US: 'Comma-separated: onsite, remote, hybrid'
+  human_description:
+    en_US: 'Comma-separated: onsite, remote, hybrid.'
+  llm_description: 'Comma-separated: onsite, remote, hybrid.'
+  form: llm
+- name: sort
+  type: string
+  required: false
+  label:
+    en_US: Most relevant or most recent first
+  human_description:
+    en_US: Most relevant or most recent first. Defaults to LinkedIn's order.
+  llm_description: Most relevant or most recent first. Defaults to LinkedIn's order.
+  form: llm
+- name: page
+  type: string
+  required: false
+  label:
+    en_US: Results page, 1 to 100
+  human_description:
+    en_US: Results page, 1 to 100. Defaults to 1.
+  llm_description: Results page, 1 to 100. Defaults to 1.
+  form: llm
+extra:
+  python:
+    source: tools/linkedin_jobs.py

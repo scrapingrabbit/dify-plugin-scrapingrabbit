@@ -5,8 +5,8 @@ identity:
     en_US: Google Play Reviews
 description:
   human:
-    en_US: 'Reviews of a Google Play app: rating, text, date, likes, app version and the developer''s reply, plus a page_token for more.'
-  llm: 'Reviews of a Google Play app: rating, text, date, likes, app version and the developer''s reply, plus a page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
+    en_US: 'Reviews of a Google Play app: rating, text, date, likes, app version and the developer''s reply, plus a next_page_token for more.'
+  llm: 'Reviews of a Google Play app: rating, text, date, likes, app version and the developer''s reply, plus a next_page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.'
 parameters:
 - name: app_id
   type: string

@@ -21,10 +21,10 @@ parameters:
   type: string
   required: false
   label:
-    en_US: Apps to return, 1 to 50
+    en_US: Apps to return
   human_description:
-    en_US: Apps to return, 1 to 50. Defaults to 20.
-  llm_description: Apps to return, 1 to 50. Defaults to 20.
+    en_US: Apps to return. Google Play gives up to 30 for a search, without a next page. Defaults to 20. Values up to 50 are accepted and bring no more.
+  llm_description: Apps to return. Google Play gives up to 30 for a search, without a next page. Defaults to 20. Values up to 50 are accepted and bring no more.
   form: llm
 - name: price
   type: string

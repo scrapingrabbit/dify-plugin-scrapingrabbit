@@ -1,0 +1,67 @@
+identity:
+  name: facebook_ad_library_search
+  author: scrapingrabbit
+  label:
+    en_US: Facebook Ad Library Search
+description:
+  human:
+    en_US: 'Ads from Meta''s Ad Library for a keyword or a Facebook page: advertiser, dates, platforms, text, call to action, images, videos and cards, 30 a call, plus the total count.'
+  llm: 'Ads from Meta''s Ad Library for a keyword or a Facebook page: advertiser, dates, platforms, text, call to action, images, videos and cards, 30 a call, plus the total count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or page_id. One call returns the first 30 ads; has_more says whether there are more, but there is no next page. total_count stops at 50,001 (meaning 50,000+). Fetched through residential proxies on our side.'
+parameters:
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+- name: page_id
+  type: string
+  required: false
+  label:
+    en_US: 'Instead of query: a Facebook page''s numeric id, for every ad'
+  human_description:
+    en_US: 'Instead of query: a Facebook page''s numeric id, for every ad that page runs.'
+  llm_description: 'Instead of query: a Facebook page''s numeric id, for every ad that page runs.'
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Two-letter code of the country the ads ran in, or ALL
+  human_description:
+    en_US: Two-letter code of the country the ads ran in, or ALL. Defaults to ALL.
+  llm_description: Two-letter code of the country the ads ran in, or ALL. Defaults to ALL.
+  form: llm
+- name: active_status
+  type: string
+  required: false
+  label:
+    en_US: Active ads, inactive ones, or both
+  human_description:
+    en_US: Active ads, inactive ones, or both. Defaults to active.
+  llm_description: Active ads, inactive ones, or both. Defaults to active.
+  form: llm
+- name: ad_type
+  type: string
+  required: false
+  label:
+    en_US: All ads, or only political and issue ads
+  human_description:
+    en_US: All ads, or only political and issue ads. Defaults to all.
+  llm_description: All ads, or only political and issue ads. Defaults to all.
+  form: llm
+- name: media_type
+  type: string
+  required: false
+  label:
+    en_US: Only ads with this kind of media
+  human_description:
+    en_US: Only ads with this kind of media. Defaults to all.
+  llm_description: Only ads with this kind of media. Defaults to all.
+  form: llm
+extra:
+  python:
+    source: tools/facebook_ad_library_search.py

@@ -1,6 +1,6 @@
 -r requirements.txt
 # The SDK version tools/ was generated from. Pinned, so a new SDK release does not fail the "files are up to date" test.
 # To update: raise it here, run scripts/generate.py and commit the result.
-scrapingrabbit==0.5.1
+scrapingrabbit==0.6.0
 pyyaml
 pytest

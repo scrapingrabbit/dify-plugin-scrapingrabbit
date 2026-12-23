@@ -1,0 +1,67 @@
+identity:
+  name: facebook_transcript
+  author: scrapingrabbit
+  label:
+    en_US: Facebook Video Transcript
+description:
+  human:
+    en_US: The captions of a public Facebook video or reel as timed segments and plain text, in the language you ask for when Facebook has it.
+  llm: 'The captions of a public Facebook video or reel as timed segments and plain text, in the language you ask for when Facebook has it. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. Uses Facebook''s own captions: a video without captions, or without the language asked for, is a 404 (not charged); availableLanguages in a successful answer lists the languages it has. Machine translations are returned only when asked for with language.'
+parameters:
+- name: url
+  type: string
+  required: false
+  label:
+    en_US: A Facebook video or reel link (facebook.com/reel/<id>, /watc
+  human_description:
+    en_US: A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>) or the numeric video id. Share links (fb.watch, /share/) are not supported.
+  llm_description: A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>) or the numeric video id. Share links (fb.watch, /share/) are not supported.
+  form: llm
+- name: video_id
+  type: string
+  required: false
+  label:
+    en_US: 'Instead of url: the numeric video id'
+  human_description:
+    en_US: 'Instead of url: the numeric video id.'
+  llm_description: 'Instead of url: the numeric video id.'
+  form: llm
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: A caption language like en, en_US or pt-BR
+  human_description:
+    en_US: A caption language like en, en_US or pt-BR. Defaults to the uploaded captions, else the auto-generated ones.
+  llm_description: A caption language like en, en_US or pt-BR. Defaults to the uploaded captions, else the auto-generated ones.
+  form: llm
+- name: format
+  type: string
+  required: false
+  label:
+    en_US: segments (timed lines and the text) or text (the text only)
+  human_description:
+    en_US: segments (timed lines and the text) or text (the text only). Defaults to segments.
+  llm_description: segments (timed lines and the text) or text (the text only). Defaults to segments.
+  form: llm
+- name: offset
+  type: string
+  required: false
+  label:
+    en_US: 'With format=text: the character to start from, for paging lo'
+  human_description:
+    en_US: 'With format=text: the character to start from, for paging long text. Defaults to 0.'
+  llm_description: 'With format=text: the character to start from, for paging long text. Defaults to 0.'
+  form: llm
+- name: max_chars
+  type: string
+  required: false
+  label:
+    en_US: 'With format=text: at most this many characters, 1000 to 1000'
+  human_description:
+    en_US: 'With format=text: at most this many characters, 1000 to 1000000.'
+  llm_description: 'With format=text: at most this many characters, 1000 to 1000000.'
+  form: llm
+extra:
+  python:
+    source: tools/facebook_transcript.py

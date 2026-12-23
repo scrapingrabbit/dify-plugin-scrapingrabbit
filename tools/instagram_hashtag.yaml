@@ -1,0 +1,31 @@
+identity:
+  name: instagram_hashtag
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Hashtag
+description:
+  human:
+    en_US: The top public posts Instagram shows for a hashtag or keyword (up to 24), with caption, date, plays, media and author, plus related keywords.
+  llm: 'The top public posts Instagram shows for a hashtag or keyword (up to 24), with caption, date, plays, media and author, plus related keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top posts only (Instagram''s logged-out popular page): no recent posts and no next page. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.'
+parameters:
+- name: tag
+  type: string
+  required: true
+  label:
+    en_US: A hashtag or keyword, up to 100 characters (# optional), wit
+  human_description:
+    en_US: 'A hashtag or keyword, up to 100 characters (# optional), without / ? # or &.'
+  llm_description: 'A hashtag or keyword, up to 100 characters (# optional), without / ? # or &.'
+  form: llm
+- name: limit
+  type: string
+  required: false
+  label:
+    en_US: How many posts, 1 to 24
+  human_description:
+    en_US: How many posts, 1 to 24. Defaults to 24.
+  llm_description: How many posts, 1 to 24. Defaults to 24.
+  form: llm
+extra:
+  python:
+    source: tools/instagram_hashtag.py

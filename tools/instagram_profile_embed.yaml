@@ -1,0 +1,22 @@
+identity:
+  name: instagram_profile_embed
+  author: scrapingrabbit
+  label:
+    en_US: Instagram Profile Embed
+description:
+  human:
+    en_US: 'A public account''s embed widget data: name, followers, post count, verified flag, story flag and its 6 newest posts with likes, comments and dates.'
+  llm: 'A public account''s embed widget data: name, followers, post count, verified flag, story flag and its 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.'
+parameters:
+- name: username
+  type: string
+  required: true
+  label:
+    en_US: 'An Instagram username like natgeo (a leading @ is fine), or '
+  human_description:
+    en_US: An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link.
+  llm_description: An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link.
+  form: llm
+extra:
+  python:
+    source: tools/instagram_profile_embed.py

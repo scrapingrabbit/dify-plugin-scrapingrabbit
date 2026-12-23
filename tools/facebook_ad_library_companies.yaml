@@ -1,0 +1,31 @@
+identity:
+  name: facebook_ad_library_companies
+  author: scrapingrabbit
+  label:
+    en_US: Facebook Ad Library Advertiser Search
+description:
+  human:
+    en_US: 'Advertisers in Meta''s Ad Library whose name matches a search, up to 15: page id, name, category, likes, verification, page link and picture, the linked Instagram account with its followers, and a link to all of the page''s ads, plus related searches.'
+  llm: 'Advertisers in Meta''s Ad Library whose name matches a search, up to 15: page id, name, category, likes, verification, page link and picture, the linked Instagram account with its followers, and a link to all of the page''s ads, plus related searches. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Pass a page_id to the Facebook Ad Library Search API for the ads that page runs. ads_url always opens the page''s ads in every country, whatever country was searched. A country code the Ad Library does not know is a 502 UPSTREAM_ERROR, which is not charged.'
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Search words, up to 100 characters
+  human_description:
+    en_US: Search words, up to 100 characters.
+  llm_description: Search words, up to 100 characters.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: 'Two-letter code of the country to search advertisers in, or '
+  human_description:
+    en_US: Two-letter code of the country to search advertisers in, or ALL. Defaults to ALL.
+  llm_description: Two-letter code of the country to search advertisers in, or ALL. Defaults to ALL.
+  form: llm
+extra:
+  python:
+    source: tools/facebook_ad_library_companies.py

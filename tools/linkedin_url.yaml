@@ -1,0 +1,22 @@
+identity:
+  name: linkedin_url
+  author: scrapingrabbit
+  label:
+    en_US: LinkedIn URL
+description:
+  human:
+    en_US: 'Any public LinkedIn profile, company or job link: works out which it is and returns that page''s data.'
+  llm: 'Any public LinkedIn profile, company or job link: works out which it is and returns that page''s data. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Answers { type, data }: type is profile, company or job; for a profile or company, data matches /linkedin/profile or /linkedin/company, including what is null or left out there. For a job, companyLogoUrl is null when the company has no logo. Post and article links (/posts/, /feed/update/ and /pulse/) are refused with a 400 for now. Fetched through residential proxies on our side.'
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: A LinkedIn profile (/in/), company or showcase page (/compan
+  human_description:
+    en_US: A LinkedIn profile (/in/), company or showcase page (/company/, /showcase/), or job (/jobs/view/) link. Post and article links (/posts/, /feed/update/, /pulse/) are not supported yet.
+  llm_description: A LinkedIn profile (/in/), company or showcase page (/company/, /showcase/), or job (/jobs/view/) link. Post and article links (/posts/, /feed/update/, /pulse/) are not supported yet.
+  form: llm
+extra:
+  python:
+    source: tools/linkedin_url.py
