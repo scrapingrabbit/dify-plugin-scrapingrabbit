@@ -16,7 +16,7 @@ Each tool returns the API's JSON, both as text for the model and as a JSON outpu
 
 ## Setup
 
-1. Install the plugin: from the Dify Marketplace if you find it there, or from this repo's [releases](https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit/releases) (Plugins > Install from local package file).
+1. Install the plugin from the [Dify Marketplace](https://marketplace.dify.ai/plugin/scrapingrabbit/scrapingrabbit). If you cannot use the Marketplace, install the file from this repo's [releases](https://github.com/scrapingrabbit/dify-plugin-scrapingrabbit/releases) (Plugins > Install from local package file).
    Two limits when you install the file from the releases:
    - **Self-hosted Dify** refuses it by default, because the file is not signed. Your Dify admin can sign it with your own key and add the public key to Dify's plugin daemon: see [Dify's docs](https://docs.dify.ai/en/develop-plugin/publishing/standards/third-party-signature-verification).
    - **Dify Cloud** installs files only on the Professional and Team plans: see [Dify's docs](https://docs.dify.ai/en/develop-plugin/publishing/marketplace-listing/release-by-file).
